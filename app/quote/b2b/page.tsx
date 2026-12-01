@@ -56,9 +56,8 @@ const deals: {
 ];
 
 const flavours = [
-  "Chorus Fruit · Golden Apple · Melon",
-  "Lime Lightning",
-  "Strawberry Slam",
+  "Chorus Fruit Golden Apple Melon",
+  "Tropical",
   "Mixed / discuss with team",
 ];
 

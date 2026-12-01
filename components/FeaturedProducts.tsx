@@ -84,20 +84,20 @@ export default function FeaturedProducts() {
               className="group grid grid-cols-1 sm:grid-cols-[42%_58%] mc-card overflow-hidden sm:min-h-[380px]"
             >
               <div
-                className="relative overflow-hidden min-h-[280px] sm:min-h-0"
+                className="relative overflow-hidden min-h-[360px] sm:min-h-0"
                 style={{ background: t.bg }}
               >
                 <div
                   className="absolute inset-x-0 bottom-10 mx-auto h-32 w-3/5 rounded-full blur-3xl opacity-40"
                   style={{ background: t.accent }}
                 />
-                <div className="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-500 group-hover:scale-105">
-                  <div className="relative h-[88%] w-[60%]">
+                <div className="absolute inset-0 flex items-center justify-center p-6 transition-transform duration-500 group-hover:scale-105">
+                  <div className="relative h-full w-full">
                     <Image
                       src={t.src}
                       alt={t.alt}
                       fill
-                      sizes="(max-width: 768px) 80vw, 40vw"
+                      sizes="(max-width: 768px) 160px, 200px"
                       className="object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.2)]"
                     />
                   </div>

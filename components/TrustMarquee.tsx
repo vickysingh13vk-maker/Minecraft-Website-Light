@@ -28,7 +28,7 @@ export default function TrustMarquee() {
           </div>
           <p className="lg:col-span-5 text-lg text-ink-500 leading-relaxed max-w-md">
             Minecraft Drinks are inspired by iconic elements from the Minecraft universe.
-            Created under official licensing, every bottle combines recognisable branding,
+            Created under official licensing, every can combines recognisable branding,
             collectible appeal and refreshing flavour experiences.
           </p>
         </div>

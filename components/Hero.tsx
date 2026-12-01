@@ -101,14 +101,14 @@ export default function Hero() {
                 <motion.div
                   animate={{ y: [0, -12, 0], rotate: [-2, 2, -2] }}
                   transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative h-[360px] w-[180px] lg:h-[520px] lg:w-[260px]"
+                  className="relative h-[400px] w-[160px] lg:h-[560px] lg:w-[224px]"
                 >
                   <Image
                     src="/Images/chorus-fruit-golden-apple-melon.webp"
                     alt="Minecraft Drinks Chorus Fruit Golden Apple Melon can"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 200px, 280px"
+                    sizes="(max-width: 1024px) 160px, 224px"
                     className="object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.55)]"
                   />
                 </motion.div>
