@@ -105,7 +105,7 @@ export default function AboutDistribution() {
             <div className="eyebrow">06 · Why Urban Pouch</div>
             <div className="flex items-center gap-3 bg-white border border-line px-5 py-3 self-start sm:self-auto">
               <span className="h-2 w-2 bg-primary" />
-              <span className="font-display text-lg font-bold uppercase tracking-tight text-ink-900">Urban Pouch</span>
+              <Image src="/Images/urban-pouch-logo.png" alt="Urban Pouch" width={150} height={34} className="object-contain" />
               <span className="text-[10px] uppercase tracking-[0.22em] font-bold text-ink-400 pl-3 border-l border-line">
                 Official UK Partner
               </span>

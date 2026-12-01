@@ -118,7 +118,7 @@ export default function Footer() {
           <a href="#" className="flex items-center gap-3">
             <Image src="/Images/LOGO.png" alt="Minecraft Drinks" width={110} height={44} className="object-contain" />
             <span className="text-ink-300 font-light text-xl select-none">×</span>
-            <span className="font-display text-lg font-bold uppercase tracking-tight text-ink-900">Urban Pouch</span>
+            <Image src="/Images/urban-pouch-logo.png" alt="Urban Pouch" width={150} height={34} className="object-contain" />
           </a>
           <div className="flex items-center gap-2">
             {socials.map(({ Icon, label }) => (
@@ -148,7 +148,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-5 text-[11px] text-ink-300 leading-relaxed max-w-2xl">
-          MINECRAFT and the MINECRAFT logo are trademarks of Mojang AB / Microsoft Corp. Used under license. All beverage products are independently formulated and distributed by Urban Pouch Not for sale to persons under 16.
+          MINECRAFT and the MINECRAFT logo are trademarks of Mojang AB / Microsoft Corp. Used under license. All beverage products are independently formulated and distributed by Urban Pouch. Not for sale to persons under 16.
         </div>
       </div>
     </footer>

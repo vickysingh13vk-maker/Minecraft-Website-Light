@@ -100,7 +100,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "Urban Pouch",
               url: "https://urbanpouch.co.uk",
-              logo: "https://urbanpouch.co.uk/logo.png",
+              logo: "https://urbanpouch.co.uk/Images/urban-pouch-logo.png",
               description:
                 "UK distribution partner for Minecraft Drinks.",
               contactPoint: {

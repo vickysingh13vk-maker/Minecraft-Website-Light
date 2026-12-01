@@ -13,7 +13,7 @@ export function QuoteHeader() {
         <Link href="/" className="flex items-center gap-3">
           <Image src="/Images/LOGO.png" alt="Minecraft Drinks" width={96} height={38} className="object-contain" priority />
           <span className="text-ink-300 font-light text-lg select-none">×</span>
-          <span className="font-display text-lg font-bold uppercase tracking-tight text-ink-900">Urban Pouch</span>
+          <Image src="/Images/urban-pouch-logo.png" alt="Urban Pouch" width={130} height={30} className="object-contain" priority />
         </Link>
         <Link
           href="/"
