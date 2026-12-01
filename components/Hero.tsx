@@ -86,32 +86,38 @@ export default function Hero() {
               </div>
             </motion.div>
 
-            {/* Floating product — Chorus Fruit Golden Apple Melon can, right column, vertically centered */}
+            {/* Floating products — both cans, right column, vertically centered */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="hidden md:flex relative z-10 lg:col-span-5 items-center justify-center lg:justify-end pointer-events-none mt-10 lg:mt-0"
             >
-              <div className="relative">
+              <div className="relative flex items-end gap-2 lg:gap-4">
                 <div
                   className="absolute inset-0 -m-12 bg-primary/30 blur-3xl"
                   aria-hidden
                 />
-                <motion.div
-                  animate={{ y: [0, -12, 0], rotate: [-2, 2, -2] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative h-[400px] w-[160px] lg:h-[560px] lg:w-[224px]"
-                >
-                  <Image
-                    src="/Images/chorus-fruit-golden-apple-melon.webp"
-                    alt="Minecraft Drinks Chorus Fruit Golden Apple Melon can"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 160px, 224px"
-                    className="object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.55)]"
-                  />
-                </motion.div>
+                {[
+                  { src: "/Images/chorus-fruit-golden-apple-melon.webp", alt: "Minecraft Drinks Chorus Fruit Golden Apple Melon can", rotate: [-2, 2, -2], y: [0, -12, 0], offset: "" },
+                  { src: "/Images/tropical.webp", alt: "Minecraft Drinks Tropical can", rotate: [2, -2, 2], y: [-10, 2, -10], offset: "lg:mb-12" },
+                ].map((c, i) => (
+                  <motion.div
+                    key={c.src}
+                    animate={{ y: c.y, rotate: c.rotate }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
+                    className={`relative h-[340px] w-[136px] lg:h-[500px] lg:w-[200px] ${c.offset}`}
+                  >
+                    <Image
+                      src={c.src}
+                      alt={c.alt}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 136px, 200px"
+                      className="object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.55)]"
+                    />
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
           </div>
