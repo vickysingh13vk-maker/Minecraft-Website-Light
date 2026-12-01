@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { faqs } from "@/lib/faqs";
 import {
   Facebook,
   Instagram,
@@ -14,24 +15,6 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-const faqs = [
-  {
-    q: "Who distributes Minecraft Drinks in the UK?",
-    a: "Urban Pouch is the official UK distribution partner for Minecraft Drinks.",
-  },
-  {
-    q: "Are Minecraft Drinks officially licensed?",
-    a: "Yes. Minecraft Drinks are officially licensed products inspired by the Minecraft universe.",
-  },
-  {
-    q: "How can I request trade pricing?",
-    a: "Submit the contact form above and our team will be in touch.",
-  },
-  {
-    q: "Which areas of the UK do you cover?",
-    a: "We support businesses across England, Scotland, Wales and Northern Ireland.",
-  },
-];
 
 const cols = [
   {
@@ -115,7 +98,7 @@ export default function Footer() {
       <div className="container-x py-10 lg:py-12">
         {/* Top row: logo + socials */}
         <div className="flex flex-wrap items-center justify-between gap-6 pb-8 border-b border-line">
-          <a href="#" className="flex items-center gap-3">
+          <a href="/" className="flex items-center gap-3">
             <Image src="/Images/LOGO.png" alt="Minecraft Drinks" width={110} height={44} className="object-contain" />
             <span className="text-ink-300 font-light text-xl select-none">×</span>
             <Image src="/Images/urban-pouch-logo.png" alt="Urban Pouch" width={150} height={34} className="object-contain" />
@@ -140,10 +123,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Urban Pouch
           </div>
           <div className="flex flex-wrap items-center gap-5 text-xs text-ink-500">
-            <a href="#" className="hover:text-primary transition-colors">Privacy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms</a>
-            <a href="#" className="hover:text-primary transition-colors">Cookies</a>
-            <a href="#" className="hover:text-primary transition-colors">Trademarks</a>
+            <a href="/trademarks" className="hover:text-primary transition-colors">Trademarks</a>
           </div>
         </div>
 

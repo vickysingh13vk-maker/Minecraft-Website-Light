@@ -41,7 +41,7 @@ export default function Nav() {
       </div>
 
       <nav className="container-x flex h-16 items-center justify-between">
-        <a href="#" className="flex items-center gap-3">
+        <a href="/" className="flex items-center gap-3">
           <Image
             src="/Images/LOGO.png"
             alt="Minecraft Drinks"

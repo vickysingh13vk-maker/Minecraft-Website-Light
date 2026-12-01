@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { faqs } from "@/lib/faqs";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -45,6 +46,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
     url: "https://urbanpouch.co.uk",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Minecraft Drinks UK: Chorus Fruit Golden Apple Melon and Tropical cans" }],
     siteName: "Urban Pouch × Minecraft Drinks",
     title: "Urban Pouch × Minecraft Drinks UK",
     description:
@@ -52,6 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/og-image.jpg"],
     title: "Urban Pouch × Minecraft Drinks UK",
     description:
       "Premium gaming-inspired beverages, distributed nationwide across the UK.",
@@ -90,6 +93,34 @@ export default function RootLayout({
       className={`${inter.variable} ${space.variable} ${mono.variable}`}
     >
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "FAQPage",
+                  mainEntity: faqs.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                  })),
+                },
+                ...[
+                  ["Chorus Fruit Golden Apple Melon", "/Images/chorus-fruit-golden-apple-melon.webp"],
+                  ["Tropical", "/Images/tropical.webp"],
+                ].map(([name, img]) => ({
+                  "@type": "Product",
+                  name: `Minecraft Drinks ${name}`,
+                  description: `Officially licensed Minecraft fruit juice drink, ${name}. No added sugar (contains naturally occurring sugars).`,
+                  image: `https://urbanpouch.co.uk${img}`,
+                  brand: { "@type": "Brand", name: "Minecraft Drinks" },
+                })),
+              ],
+            }),
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <script

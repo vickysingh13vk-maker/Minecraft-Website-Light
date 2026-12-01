@@ -29,7 +29,7 @@ export default function FinalCTA() {
           <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-1/2 pointer-events-none">
             <Image
               src="/Images/Case.jpg"
-              alt=""
+              alt="Case of Minecraft Drinks cans"
               fill
               sizes="50vw"
               className="object-cover object-left"
