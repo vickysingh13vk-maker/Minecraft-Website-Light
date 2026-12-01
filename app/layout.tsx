@@ -21,13 +21,13 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://demanddistribution.co.uk"),
+  metadataBase: new URL("https://urbanpouch.co.uk"),
   title: {
-    default: "Minecraft Drinks UK | Official UK Distribution Partner | Demand Distribution",
-    template: "%s | Demand Distribution × Minecraft Drinks",
+    default: "Minecraft Drinks UK | Official UK Distribution Partner | Urban Pouch",
+    template: "%s | Urban Pouch × Minecraft Drinks",
   },
   description:
-    "Discover Minecraft Drinks in the UK. Officially distributed by Demand Distribution. Explore the range, learn about the partnership and request trade pricing today.",
+    "Discover Minecraft Drinks in the UK. Officially distributed by Urban Pouch. Explore the range, learn about the partnership and request trade pricing today.",
   keywords: [
     "Minecraft Drinks UK",
     "Official Minecraft Drink",
@@ -38,23 +38,23 @@ export const metadata: Metadata = {
     "Gaming Drinks UK",
     "Licensed Minecraft Products",
   ],
-  authors: [{ name: "Demand Distribution Ltd." }],
-  creator: "Demand Distribution Ltd.",
-  publisher: "Demand Distribution Ltd.",
+  authors: [{ name: "Urban Pouch" }],
+  creator: "Urban Pouch",
+  publisher: "Urban Pouch",
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: "https://demanddistribution.co.uk",
-    siteName: "Demand Distribution × Minecraft Drinks",
-    title: "Demand Distribution × Minecraft Drinks UK",
+    url: "https://urbanpouch.co.uk",
+    siteName: "Urban Pouch × Minecraft Drinks",
+    title: "Urban Pouch × Minecraft Drinks UK",
     description:
-      "The official UK distribution partnership powering Minecraft Drinks across London and the United Kingdom.",
+      "The official UK distribution partnership powering Minecraft Drinks across the United Kingdom.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Demand Distribution × Minecraft Drinks UK",
+    title: "Urban Pouch × Minecraft Drinks UK",
     description:
-      "Premium gaming-inspired beverages, distributed nationwide from London.",
+      "Premium gaming-inspired beverages, distributed nationwide across the UK.",
   },
   robots: {
     index: true,
@@ -98,18 +98,11 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Demand Distribution Ltd.",
-              url: "https://demanddistribution.co.uk",
-              logo: "https://demanddistribution.co.uk/logo.png",
+              name: "Urban Pouch",
+              url: "https://urbanpouch.co.uk",
+              logo: "https://urbanpouch.co.uk/logo.png",
               description:
-                "London-based UK distribution partner for Minecraft Drinks.",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "1 Canada Square, Canary Wharf",
-                addressLocality: "London",
-                postalCode: "E14 5AB",
-                addressCountry: "GB",
-              },
+                "UK distribution partner for Minecraft Drinks.",
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: "+44-20-3970-0000",

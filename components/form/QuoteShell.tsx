@@ -13,7 +13,7 @@ export function QuoteHeader() {
         <Link href="/" className="flex items-center gap-3">
           <Image src="/Images/LOGO.png" alt="Minecraft Drinks" width={96} height={38} className="object-contain" priority />
           <span className="text-ink-300 font-light text-lg select-none">×</span>
-          <Image src="/Images/DD logo.png" alt="Demand Distribution" width={96} height={38} className="object-contain" priority />
+          <span className="font-display text-lg font-bold uppercase tracking-tight text-ink-900">Urban Pouch</span>
         </Link>
         <Link
           href="/"
@@ -109,7 +109,7 @@ export function QuoteFooter() {
   return (
     <footer className="bg-ink-900 text-white/40 py-8 border-t border-white/10">
       <div className="container-x flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em]">
-        <span>© {new Date().getFullYear()} Demand Distribution Ltd.</span>
+        <span>© {new Date().getFullYear()} Urban Pouch</span>
         <span>Prices subject to change. VAT applicable where required.</span>
       </div>
     </footer>

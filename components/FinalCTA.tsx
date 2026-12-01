@@ -59,7 +59,7 @@ export default function FinalCTA() {
             <p className="mt-7 text-lg md:text-xl text-white/70 leading-relaxed max-w-xl">
               One of the world&apos;s most recognised gaming brands. One official UK distribution
               partner. One opportunity to be part of the future of Minecraft Drinks in the
-              United Kingdom. Join Demand Distribution in bringing Minecraft Drinks to more
+              United Kingdom. Join Urban Pouch in bringing Minecraft Drinks to more
               businesses across the UK.
             </p>
 

@@ -4,7 +4,7 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { ArrowRight, Mail, MapPin, Phone, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Mail, Phone, CheckCircle2 } from "lucide-react";
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
@@ -54,9 +54,8 @@ export default function Contact() {
 
             <div className="mt-10 space-y-px bg-line rounded-2xl overflow-hidden border border-line">
               {[
-                { icon: Mail, label: "Trade enquiries", val: "trade@demanddistribution.co.uk" },
-                { icon: Phone, label: "London office", val: "+44 (0)20 3970 0000" },
-                { icon: MapPin, label: "HQ", val: "1 Canada Square, Canary Wharf, London E14 5AB" },
+                { icon: Mail, label: "Trade enquiries", val: "team@urbanpouch.co.uk" },
+                { icon: Phone, label: "Phone", val: "+44 (0)20 3970 0000" },
               ].map((r) => {
                 const Icon = r.icon;
                 return (
@@ -133,7 +132,7 @@ export default function Contact() {
                       className="h-4 w-4 border border-ink-300 rounded accent-primary"
                     />
                     <label htmlFor="consent" className="text-sm text-ink-500">
-                      I agree to be contacted by Demand Distribution&apos;s trade team.
+                      I agree to be contacted by Urban Pouch&apos;s trade team.
                     </label>
                   </div>
 

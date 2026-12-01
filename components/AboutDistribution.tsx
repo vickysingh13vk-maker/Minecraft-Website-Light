@@ -11,7 +11,7 @@ const tabs = [
     num: "01",
     short: "Reliable Supply",
     title: "Reliable supply so your shelves are never empty.",
-    body: "Demand Distribution maintains consistent stock availability across the UK, ensuring Minecraft Drinks are always ready for your customers.",
+    body: "Urban Pouch maintains consistent stock availability across the UK, ensuring Minecraft Drinks are always ready for your customers.",
     icon: Truck,
     stats: [
       { k: "UK Wide", v: "Coverage" },
@@ -65,7 +65,7 @@ const tabs = [
     num: "04",
     short: "Long-Term Growth",
     title: "A partnership built for long-term growth.",
-    body: "Demand Distribution is committed to growing the Minecraft Drinks brand across the UK — backed by one of the world's most recognised gaming brands.",
+    body: "Urban Pouch is committed to growing the Minecraft Drinks brand across the UK — backed by one of the world's most recognised gaming brands.",
     icon: Network,
     stats: [
       { k: "300M+", v: "Brand fans worldwide" },
@@ -102,16 +102,10 @@ export default function AboutDistribution() {
         >
           {/* Top row: eyebrow + logo badge */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-8 pb-8 border-b border-line">
-            <div className="eyebrow">06 · Why Demand Distribution</div>
+            <div className="eyebrow">06 · Why Urban Pouch</div>
             <div className="flex items-center gap-3 bg-white border border-line px-5 py-3 self-start sm:self-auto">
               <span className="h-2 w-2 bg-primary" />
-              <Image
-                src="/Images/DD logo.png"
-                alt="Demand Distribution"
-                width={110}
-                height={44}
-                className="object-contain"
-              />
+              <span className="font-display text-lg font-bold uppercase tracking-tight text-ink-900">Urban Pouch</span>
               <span className="text-[10px] uppercase tracking-[0.22em] font-bold text-ink-400 pl-3 border-l border-line">
                 Official UK Partner
               </span>

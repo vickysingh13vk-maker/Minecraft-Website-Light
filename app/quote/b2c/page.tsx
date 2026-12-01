@@ -79,7 +79,7 @@ export default function B2CQuotePage() {
               <div className="mt-8 space-y-px bg-line border border-line overflow-hidden">
                 {[
                   { icon: MapPin, label: "Find a stockist", val: "Tell us your postcode below" },
-                  { icon: Mail, label: "General enquiries", val: "hello@demanddistro.co.uk" },
+                  { icon: Mail, label: "General enquiries", val: "team@urbanpouch.co.uk" },
                   { icon: Sparkles, label: "Trade buyer?", val: "Switch to the B2B form above" },
                 ].map((r) => {
                   const Icon = r.icon;

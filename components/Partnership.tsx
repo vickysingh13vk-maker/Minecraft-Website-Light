@@ -10,8 +10,8 @@ const slides = [
     id: "partner",
     eyebrow: "05 · UK Distribution Partner",
     heading: "Official UK Distribution Partner.",
-    sub: "Demand Distribution × Minecraft Drinks.",
-    body: "Demand Distribution is proud to be the official and exclusive UK distribution partner for Minecraft Drinks — built to bring one of the world's most iconic gaming brands to businesses across the United Kingdom.",
+    sub: "Urban Pouch × Minecraft Drinks.",
+    body: "Urban Pouch is proud to be the official and exclusive UK distribution partner for Minecraft Drinks — built to bring one of the world's most iconic gaming brands to businesses across the United Kingdom.",
     stats: [
       { k: "Official", v: "Licensed UK Partner" },
       { k: "Nationwide", v: "UK Coverage" },

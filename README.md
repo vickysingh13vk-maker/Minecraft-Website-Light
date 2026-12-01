@@ -1,6 +1,6 @@
-# Demand Distribution × Minecraft Drinks UK
+# Urban Pouch × Minecraft Drinks UK
 
-Cinematic landing page for the official UK distribution partnership between Demand Distribution Ltd. and Minecraft Drinks. London market focus, enterprise distribution credentials, voxel-inspired premium gaming visual language.
+Cinematic landing page for the official UK distribution partnership between Urban Pouch and Minecraft Drinks. London market focus, enterprise distribution credentials, voxel-inspired premium gaming visual language.
 
 ## Stack
 
