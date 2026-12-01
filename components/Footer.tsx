@@ -36,7 +36,7 @@ const faqs = [
 const cols = [
   {
     title: "Drinks",
-    links: ["Lime Lightning", "Strawberry Slam", "Caramel Chug", "Chorus Fruit", "All SKUs"],
+    links: ["Chorus Fruit Golden Apple Melon", "Tropical", "All SKUs"],
   },
   {
     title: "Trade",

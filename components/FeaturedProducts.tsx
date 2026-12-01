@@ -18,34 +18,34 @@ type Tile = {
 
 const tiles: Tile[] = [
   {
-    src: "/Images/Product (4).png",
-    alt: "Minecraft Drinks Lime Lightning can",
+    src: "/Images/chorus-fruit-golden-apple-melon.webp",
+    alt: "Minecraft Drinks Chorus Fruit, Golden Apple & Melon can",
     tag: "Flagship",
-    name: "Lime Lightning",
-    flavor: "Inspired by Chorus Fruit & Golden Apple",
+    name: "Chorus Fruit Golden Apple Melon",
+    flavor: "Fruit juice drink",
     body: "A refreshing flavour inspired by creativity, exploration and discovery.",
     highlights: [
-      { k: "30%", v: "Apple Juice" },
-      { k: "0g", v: "Added Sugar" },
-      { k: "2.8g", v: "Sugar Per 100ml" },
-    ],
-    bg: "linear-gradient(180deg, #F7FBF1 0%, #E9F5DE 100%)",
-    accent: "#6CC04A",
-  },
-  {
-    src: "/Images/Product (4).png",
-    alt: "Minecraft Drinks Strawberry Slam can",
-    tag: "Signature",
-    name: "Strawberry Slam",
-    flavor: "Minecraft Inspired Flavour Experience",
-    body: "A vibrant fruit-forward flavour designed to deliver a memorable Minecraft-inspired experience.",
-    highlights: [
-      { k: "30%", v: "Apple Juice" },
-      { k: "0g", v: "Added Sugar" },
+      { k: "No Added", v: "Sugar*" },
+      { k: "Fruit", v: "Juice Drink" },
       { k: "Family", v: "Friendly" },
     ],
-    bg: "linear-gradient(180deg, #FFF1F5 0%, #FFD9E4 100%)",
-    accent: "#E75480",
+    bg: "linear-gradient(180deg, #EAF5FF 0%, #CFE8FA 100%)",
+    accent: "#2A9DE0",
+  },
+  {
+    src: "/Images/tropical.webp",
+    alt: "Minecraft Drinks Tropical can",
+    tag: "Signature",
+    name: "Tropical",
+    flavor: "Fruit juice drink",
+    body: "A vibrant, fruit-forward flavour designed to deliver a memorable Minecraft-inspired experience.",
+    highlights: [
+      { k: "No Added", v: "Sugar*" },
+      { k: "Fruit", v: "Juice Drink" },
+      { k: "Family", v: "Friendly" },
+    ],
+    bg: "linear-gradient(180deg, #FFF8E1 0%, #FFE9A8 100%)",
+    accent: "#F5B81F",
   },
 ];
 

@@ -86,7 +86,7 @@ export default function Hero() {
               </div>
             </motion.div>
 
-            {/* Floating product — Chorus Fruit can, right column, vertically centered */}
+            {/* Floating product — Chorus Fruit Golden Apple Melon can, right column, vertically centered */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
@@ -104,8 +104,8 @@ export default function Hero() {
                   className="relative h-[360px] w-[180px] lg:h-[520px] lg:w-[260px]"
                 >
                   <Image
-                    src="/Images/Product (4).png"
-                    alt="Minecraft Drinks Chorus Fruit can"
+                    src="/Images/chorus-fruit-golden-apple-melon.webp"
+                    alt="Minecraft Drinks Chorus Fruit Golden Apple Melon can"
                     fill
                     priority
                     sizes="(max-width: 1024px) 200px, 280px"
