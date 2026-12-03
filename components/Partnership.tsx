@@ -95,12 +95,11 @@ export default function Partnership() {
           {/* LEFT: product image — full height, edge-to-edge */}
           <div className="relative min-h-[420px] lg:min-h-[560px] overflow-hidden">
             <Image
-              src="/Images/Banner 1.png"
+              src="/Images/partnership-banner.jpg"
               alt="Minecraft Drinks — Official UK Distribution"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
-              priority
             />
             {/* Right-side fade into dark content area */}
             <div

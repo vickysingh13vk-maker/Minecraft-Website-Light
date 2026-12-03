@@ -28,7 +28,7 @@ export default function FinalCTA() {
           {/* Full-height case image — right half */}
           <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-1/2 pointer-events-none">
             <Image
-              src="/Images/Case.jpg"
+              src="/Images/case.jpg"
               alt="Case of Minecraft Drinks cans"
               fill
               sizes="50vw"

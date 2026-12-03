@@ -10,7 +10,7 @@ export default function Hero() {
       <div className="relative w-full overflow-hidden lg:min-h-[820px] bg-bg-100">
         {/* Background Minecraft landscape */}
         <Image
-          src="/Images/Hero 2.png"
+          src="/Images/hero-bg.jpg"
           alt="Minecraft landscape with grass blocks and creeper"
           fill
           priority
@@ -39,7 +39,7 @@ export default function Hero() {
         <div className="relative mx-auto w-full max-w-[1600px]">
           <div className="relative grid lg:grid-cols-12 items-center px-6 md:px-12 lg:px-20 xl:px-28 pt-10 lg:pt-28 pb-12 lg:pb-24 lg:min-h-[820px]">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 flex flex-col justify-center max-w-2xl lg:col-span-7"
@@ -89,7 +89,7 @@ export default function Hero() {
 
             {/* Floating products — both cans, right column, vertically centered */}
             <motion.div
-              initial={{ opacity: 0, x: 40 }}
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="flex relative z-10 lg:col-span-5 items-center justify-center lg:justify-end pointer-events-none mt-10 lg:mt-0"
