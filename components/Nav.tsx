@@ -10,6 +10,7 @@ const links = [
   { href: "#products", label: "The Range" },
   { href: "#partnership", label: "Partnership" },
   { href: "#capabilities", label: "Distribution" },
+  { href: "/stores", label: "Find a Store" },
   { href: "#contact", label: "Contact" },
 ];
 

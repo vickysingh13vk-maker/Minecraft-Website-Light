@@ -17,10 +17,10 @@ export function QuoteHeader() {
         </Link>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.12em] font-bold text-ink-500 hover:text-primary transition-colors"
+          className="inline-flex shrink-0 items-center gap-2 text-[12px] uppercase tracking-[0.12em] font-bold text-ink-500 hover:text-primary transition-colors"
         >
           <ArrowLeft size={14} />
-          Back to site
+          <span className="hidden sm:inline">Back to site</span><span className="sm:hidden">Back</span>
         </Link>
       </div>
     </header>
