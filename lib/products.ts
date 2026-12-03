@@ -10,6 +10,7 @@ export type Product = {
   highlights: { k: string; v: string }[];
   bg: string;
   accent: string;
+  details?: { k: string; v: string }[];
   features?: string[];
   nutrition?: { label: string; value: string; indent?: boolean }[];
 };
@@ -28,6 +29,11 @@ export const products: Product[] = [
       { k: "30%", v: "Apple Juice" },
       { k: "No Added", v: "Sugar*" },
       { k: "2.8g", v: "Sugar Per 100ml" },
+    ],
+    details: [
+      { k: "Format", v: "330ml can" },
+      { k: "Case size", v: "24 cans per case" },
+      { k: "Serving", v: "Best served chilled" },
     ],
     features: [
       "No added sugar*",
@@ -61,6 +67,11 @@ export const products: Product[] = [
       { k: "No Added", v: "Sugar*" },
       { k: "Fruit", v: "Juice Drink" },
       { k: "Family", v: "Friendly" },
+    ],
+    details: [
+      { k: "Format", v: "330ml can" },
+      { k: "Case size", v: "24 cans per case" },
+      { k: "Serving", v: "Best served chilled" },
     ],
     bg: "linear-gradient(180deg, #FFF8E1 0%, #FFE9A8 100%)",
     accent: "#F5B81F",

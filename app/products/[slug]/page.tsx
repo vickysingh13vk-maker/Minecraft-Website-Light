@@ -69,6 +69,17 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             </div>
             <p className="mt-3 text-xs text-ink-400">*Contains naturally occurring sugars.</p>
 
+            {p.details && (
+              <dl className="mt-6 grid grid-cols-3 gap-px bg-line border border-line text-sm">
+                {p.details.map((d) => (
+                  <div key={d.k} className="bg-white p-4">
+                    <dt className="text-[10px] uppercase tracking-[0.18em] font-semibold text-ink-400">{d.k}</dt>
+                    <dd className="mt-1 font-semibold text-ink-900">{d.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
             {p.features && (
               <ul className="mt-8 space-y-3">
                 {p.features.map((f) => (
