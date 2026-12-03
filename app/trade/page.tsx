@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Package, Truck, Store, MessageSquare, FileText, PackageCheck } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import PageHero from "@/components/PageHero";
@@ -57,6 +58,22 @@ export default function TradePage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-bg-100 border-y border-line py-16 lg:py-24">
+        <div className="container-x grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="relative mx-auto w-full max-w-[320px] aspect-[555/1020] border border-line overflow-hidden">
+            <Image src="/Images/display-stand.jpg" alt="Minecraft Drinks branded display stand stacked with Chorus Fruit Golden Apple Melon cans" fill sizes="320px" className="object-cover" />
+          </div>
+          <div>
+            <div className="eyebrow mb-4">Point of sale</div>
+            <h2 className="heading-display text-ink-900 text-[32px] md:text-[44px] leading-[1.05] text-balance">Make it a Minecraft moment in store.</h2>
+            <p className="mt-5 text-lg text-ink-500 leading-relaxed">
+              A branded Minecraft display stand holds the cans in eye-catching layers, ready to tap into the world&apos;s most powerful gaming community. Ask our team about display options for your store.
+            </p>
+            <Link href="/quote/b2b" className="btn-mc mt-8 inline-flex">Ask About Displays <ArrowRight size={14} /></Link>
           </div>
         </div>
       </section>

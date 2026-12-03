@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Urban Pouch × Minecraft Drinks",
   },
   description:
-    "Discover Minecraft Drinks in the UK. Officially distributed by Urban Pouch. Explore the range, learn about the partnership and request trade pricing today.",
+    "Discover Minecraft Drinks in the UK, the only Minecraft drink in Europe. Officially distributed by Urban Pouch. Explore the range, learn about the partnership and request trade pricing today.",
   keywords: [
     "Minecraft Drinks UK",
     "Official Minecraft Drink",

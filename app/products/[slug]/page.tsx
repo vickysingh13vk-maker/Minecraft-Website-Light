@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import PageHero from "@/components/PageHero";
 import CTABand from "@/components/CTABand";
@@ -69,6 +69,17 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             </div>
             <p className="mt-3 text-xs text-ink-400">*Contains naturally occurring sugars.</p>
 
+            {p.features && (
+              <ul className="mt-8 space-y-3">
+                {p.features.map((f) => (
+                  <li key={f} className="flex items-start gap-3 text-ink-700">
+                    <Check size={18} className="mt-0.5 shrink-0 text-primary" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            )}
+
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/quote/b2b" className="btn-mc">Request Trade Pricing <ArrowRight size={14} /></Link>
               <Link href="/stores" className="inline-flex items-center gap-2 px-6 py-3.5 border border-line font-bold text-[13px] uppercase tracking-[0.06em] text-ink-900 hover:border-primary hover:text-primary transition-colors">
@@ -78,6 +89,30 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
       </section>
+
+      {p.nutrition && (
+        <section className="bg-white pb-16 lg:pb-20">
+          <div className="container-x">
+            <div className="eyebrow mb-4">Nutrition facts</div>
+            <table className="w-full max-w-xl border border-line text-sm">
+              <thead>
+                <tr className="bg-bg-100 text-left text-[11px] uppercase tracking-[0.18em] text-ink-500">
+                  <th className="px-4 py-3 font-semibold">Typical values</th>
+                  <th className="px-4 py-3 font-semibold text-right">Per 100 ml</th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.nutrition.map((n) => (
+                  <tr key={n.label} className="border-t border-line">
+                    <td className={`px-4 py-2.5 text-ink-700 ${n.indent ? "pl-8 text-ink-500" : ""}`}>{n.label}</td>
+                    <td className="px-4 py-2.5 text-right text-ink-900">{n.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       <section className="bg-bg-100 border-y border-line py-12">
         <div className="container-x">

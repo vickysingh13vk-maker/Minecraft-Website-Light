@@ -10,6 +10,8 @@ export type Product = {
   highlights: { k: string; v: string }[];
   bg: string;
   accent: string;
+  features?: string[];
+  nutrition?: { label: string; value: string; indent?: boolean }[];
 };
 
 export const products: Product[] = [
@@ -21,11 +23,27 @@ export const products: Product[] = [
     name: "Chorus Fruit Golden Apple Melon",
     flavor: "Fruit juice drink",
     body: "A refreshing flavour inspired by creativity, exploration and discovery.",
-    long: "Inspired by two of the game's best-known items, Chorus Fruit and the Golden Apple, this fruit juice drink brings a taste of the Overworld to the can. Officially licensed Minecraft, with no added sugar*.",
+    long: "Radlberger and Minecraft unite what connects generations: childhood memories of the past and today's spirit of adventure. The refreshing flavour blends apple, grape and watermelon, the key fruits straight from the game. Perfect for kids, teens and adults looking for a lighter alternative.",
     highlights: [
+      { k: "30%", v: "Apple Juice" },
       { k: "No Added", v: "Sugar*" },
-      { k: "Fruit", v: "Juice Drink" },
-      { k: "Family", v: "Friendly" },
+      { k: "2.8g", v: "Sugar Per 100ml" },
+    ],
+    features: [
+      "No added sugar*",
+      "Real apple juice: the legendary Golden Apple, ready to drink",
+      "Only natural flavours",
+      "Only 2.8g sugar per 100ml",
+      "The extra power-up for Minecraft fans",
+    ],
+    nutrition: [
+      { label: "Energy", value: "57 kJ (13 kcal)" },
+      { label: "Fat", value: "0 g" },
+      { label: "of which saturates", value: "0 g", indent: true },
+      { label: "Carbohydrate", value: "3.1 g" },
+      { label: "of which sugars", value: "2.8 g", indent: true },
+      { label: "Protein", value: "0 g" },
+      { label: "Salt", value: "0 g" },
     ],
     bg: "linear-gradient(180deg, #EAF5FF 0%, #CFE8FA 100%)",
     accent: "#2A9DE0",

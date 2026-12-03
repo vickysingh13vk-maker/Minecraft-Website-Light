@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import Highlights from "@/components/Highlights";
 import TrustMarquee from "@/components/TrustMarquee";
 import FeaturedProducts from "@/components/FeaturedProducts";
 import AboutDrinks from "@/components/AboutDrinks";
@@ -15,6 +16,7 @@ export default function Page() {
       <Nav />
       <Hero />
       <AboutDrinks />
+      <Highlights />
       <TrustMarquee />
       <FeaturedProducts />
       <Partnership />
