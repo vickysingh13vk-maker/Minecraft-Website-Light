@@ -6,12 +6,12 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#products", label: "The Range" },
-  { href: "#partnership", label: "Partnership" },
-  { href: "#capabilities", label: "Distribution" },
+  { href: "/products", label: "Products" },
   { href: "/stores", label: "Find a Store" },
-  { href: "#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/trade", label: "Trade" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Nav() {
@@ -36,7 +36,7 @@ export default function Nav() {
       {/* Promo bar */}
       <div className="hidden md:flex bg-ink-900 text-white text-[11px] uppercase tracking-[0.22em] font-semibold h-8 items-center justify-center px-4">
         Free UK delivery on trade orders over £400 ·
-        <a href="#contact" className="ml-2 underline underline-offset-2 hover:text-primary">
+        <a href="/trade" className="ml-2 underline underline-offset-2 hover:text-primary">
           Become a stockist
         </a>
       </div>
@@ -104,8 +104,8 @@ export default function Nav() {
                   {l.label}
                 </a>
               ))}
-              <a href="#contact" onClick={() => setOpen(false)} className="btn-mc mt-4 w-full">
-                Trade Pack
+              <a href="/quote/b2b" onClick={() => setOpen(false)} className="btn-mc mt-4 w-full">
+                Request a Quote
               </a>
             </div>
           </motion.div>

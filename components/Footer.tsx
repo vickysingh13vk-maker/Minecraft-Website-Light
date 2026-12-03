@@ -43,7 +43,7 @@ const socials = [
   { Icon: Facebook, label: "Facebook" },
 ];
 
-function FAQ() {
+export function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section className="relative bg-white border-b border-line">
@@ -90,10 +90,8 @@ function FAQ() {
   );
 }
 
-export default function Footer() {
+export function FooterBar() {
   return (
-    <>
-    <FAQ />
     <footer className="relative bg-bg-100 border-t border-line">
       <div className="container-x py-10 lg:py-12">
         {/* Top row: logo + socials */}
@@ -117,6 +115,20 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Site links */}
+        <nav aria-label="Footer" className="py-6 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-700 border-b border-line">
+          {[
+            ["Products", "/products"],
+            ["Find a Store", "/stores"],
+            ["About", "/about"],
+            ["Trade", "/trade"],
+            ["FAQ", "/faq"],
+            ["Contact", "/contact"],
+          ].map(([l, h]) => (
+            <a key={h} href={h} className="hover:text-primary transition-colors">{l}</a>
+          ))}
+        </nav>
+
         {/* Bottom row: legal + links */}
         <div className="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="text-xs text-ink-400">
@@ -132,6 +144,14 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+export default function Footer() {
+  return (
+    <>
+      <FAQ />
+      <FooterBar />
     </>
   );
 }

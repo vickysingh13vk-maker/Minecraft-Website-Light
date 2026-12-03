@@ -2,52 +2,9 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-
-type Tile = {
-  src: string;
-  alt: string;
-  tag: string;
-  name: string;
-  flavor: string;
-  body: string;
-  highlights: { k: string; v: string }[];
-  bg: string;
-  accent: string;
-};
-
-const tiles: Tile[] = [
-  {
-    src: "/Images/chorus-fruit-golden-apple-melon.webp",
-    alt: "Minecraft Drinks Chorus Fruit, Golden Apple & Melon can",
-    tag: "Flagship",
-    name: "Chorus Fruit Golden Apple Melon",
-    flavor: "Fruit juice drink",
-    body: "A refreshing flavour inspired by creativity, exploration and discovery.",
-    highlights: [
-      { k: "No Added", v: "Sugar*" },
-      { k: "Fruit", v: "Juice Drink" },
-      { k: "Family", v: "Friendly" },
-    ],
-    bg: "linear-gradient(180deg, #EAF5FF 0%, #CFE8FA 100%)",
-    accent: "#2A9DE0",
-  },
-  {
-    src: "/Images/tropical.webp",
-    alt: "Minecraft Drinks Tropical can",
-    tag: "Signature",
-    name: "Tropical",
-    flavor: "Fruit juice drink",
-    body: "A vibrant, fruit-forward flavour designed to deliver a memorable Minecraft-inspired experience.",
-    highlights: [
-      { k: "No Added", v: "Sugar*" },
-      { k: "Fruit", v: "Juice Drink" },
-      { k: "Family", v: "Friendly" },
-    ],
-    bg: "linear-gradient(180deg, #FFF8E1 0%, #FFE9A8 100%)",
-    accent: "#F5B81F",
-  },
-];
+import { products as tiles } from "@/lib/products";
 
 export default function FeaturedProducts() {
   return (
@@ -65,24 +22,24 @@ export default function FeaturedProducts() {
               The Minecraft Drinks range combines distinctive flavours with one of the world&apos;s most
               recognisable entertainment brands.
             </p>
-            <a href="#contact" className="btn-mc self-start">
+            <Link href="/trade" className="btn-mc self-start">
               Get More Info
               <ArrowRight size={14} />
-            </a>
+            </Link>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7">
           {tiles.map((t, i) => (
-            <motion.a
+            <motion.div
               key={t.name}
-              href="#contact"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.55, delay: i * 0.06 }}
-              className="group grid grid-cols-1 sm:grid-cols-[42%_58%] mc-card overflow-hidden sm:min-h-[380px]"
+              className="group relative grid grid-cols-1 sm:grid-cols-[42%_58%] mc-card overflow-hidden sm:min-h-[380px]"
             >
+              <Link href={`/products/${t.slug}`} aria-label={t.name} className="absolute inset-0 z-10" />
               <div
                 className="relative overflow-hidden min-h-[360px] sm:min-h-0"
                 style={{ background: t.bg }}
@@ -139,10 +96,10 @@ export default function FeaturedProducts() {
 
                 <div className="mt-6 flex items-center gap-4">
                   <span className="btn-mc text-[12px] px-5 py-3">View Info <ArrowRight size={13} /></span>
-                  <span className="arrow-link text-[11px]">Request Pricing</span>
+                  <Link href="/quote/b2b" className="arrow-link text-[11px] relative z-20">Request Pricing</Link>
                 </div>
               </div>
-            </motion.a>
+            </motion.div>
           ))}
         </div>
       </div>

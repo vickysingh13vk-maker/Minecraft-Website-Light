@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { QuoteHeader, QuoteHero, QuoteFooter } from "@/components/form/QuoteShell";
+import PageShell from "@/components/PageShell";
+import PageHero from "@/components/PageHero";
 
 const StoreLocator = dynamic(() => import("@/components/StoreLocator"), {
   ssr: false,
@@ -17,21 +18,20 @@ export const metadata: Metadata = {
 
 export default function StoresPage() {
   return (
-    <>
-      <QuoteHeader />
-      <QuoteHero
+    <PageShell>
+      <PageHero
         eyebrow="Store Locator"
         title="Find Minecraft Drinks"
         highlight="near you."
         subtitle="Search by postcode or town to find your nearest stockist across the UK."
+        crumbs={[{ label: "Find a Store" }]}
       />
-      <main className="container-x py-10 lg:py-14">
+      <section className="container-x py-10 lg:py-14">
         <StoreLocator />
         <p className="mt-6 text-xs text-ink-400">
           Sample stockist data shown for preview. Final store list to be confirmed.
         </p>
-      </main>
-      <QuoteFooter />
-    </>
+      </section>
+    </PageShell>
   );
 }
