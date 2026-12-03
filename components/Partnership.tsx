@@ -8,7 +8,7 @@ import { ArrowRight, ArrowLeft } from "lucide-react";
 const slides = [
   {
     id: "partner",
-    eyebrow: "05 · UK Distribution Partner",
+    eyebrow: "UK Distribution Partner",
     heading: "Official UK Distribution Partner.",
     sub: "Urban Pouch × Minecraft Drinks.",
     body: "Urban Pouch is proud to be the official and exclusive UK distribution partner for Minecraft Drinks — built to bring one of the world's most iconic gaming brands to businesses across the United Kingdom.",
@@ -24,7 +24,7 @@ const slides = [
   },
   {
     id: "trade",
-    eyebrow: "05 · Trade Ready",
+    eyebrow: "Trade Ready",
     heading: "Stocked. Supported. Delivered.",
     sub: "Built for UK Trade.",
     body: "Our fulfilment network covers England, Scotland, Wales and Northern Ireland. From first enquiry to ongoing account management — our UK-based team ensures Minecraft Drinks are always ready for your shelves.",
@@ -52,7 +52,7 @@ export default function Partnership() {
         <div className="flex items-center justify-between gap-6">
           <div>
             <div className="text-[11px] uppercase tracking-[0.28em] font-bold text-primary mb-2">
-              05 · UK Distribution Partner
+              UK Distribution Partner
             </div>
             <h2 className="heading-display text-white text-[32px] md:text-[44px] lg:text-[52px] text-balance leading-[1.05]">
               Bringing Minecraft Drinks to the{" "}

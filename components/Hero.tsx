@@ -68,11 +68,7 @@ export default function Hero() {
                   Official Minecraft Drinks in the UK: Chorus Fruit Golden Apple Melon and Tropical, distributed by Urban Pouch.
                 </span>
                 <span className="hidden md:inline">
-                  The officially licensed Minecraft Drinks range, Chorus Fruit Golden Apple Melon and Tropical, has arrived in the United Kingdom.
-                  Inspired by one of the world&apos;s most iconic gaming universes, Minecraft Drinks transform
-                  creativity, exploration and adventure into a unique beverage experience. Now available
-                  nationwide through Urban Pouch, the official UK distribution partner for
-                  Minecraft Drinks.
+                  Officially licensed Minecraft Drinks, Chorus Fruit Golden Apple Melon and Tropical, now available nationwide through Urban Pouch, the official UK distribution partner.
                 </span>
               </p>
 

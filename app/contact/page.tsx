@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <PageShell>
       <PageHero eyebrow="Contact" title="Get in touch" highlight="with the team." crumbs={[{ label: "Contact" }]} />
-      <Contact />
+      <Contact showHeading={false} />
     </PageShell>
   );
 }

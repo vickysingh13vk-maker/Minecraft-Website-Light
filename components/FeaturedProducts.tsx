@@ -6,13 +6,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { products as tiles } from "@/lib/products";
 
-export default function FeaturedProducts() {
+export default function FeaturedProducts({ showHeader = true }: { showHeader?: boolean }) {
   return (
     <section id="products" className="relative isolate bg-white py-20 lg:py-28">
       <div className="container-x">
+        {showHeader && (
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14">
           <div className="lg:col-span-7">
-            <div className="eyebrow mb-4">04 · Choose Your Adventure</div>
+            <div className="eyebrow mb-4">Choose Your Adventure</div>
             <h2 className="heading-display text-ink-900 text-[40px] md:text-[56px] lg:text-[68px] text-balance">
               Inspired by Minecraft. <span className="text-primary">Crafted for adventure.</span>
             </h2>
@@ -28,6 +29,7 @@ export default function FeaturedProducts() {
             </Link>
           </div>
         </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7">
           {tiles.map((t, i) => (
@@ -41,7 +43,7 @@ export default function FeaturedProducts() {
             >
               <Link href={`/products/${t.slug}`} aria-label={t.name} className="absolute inset-0 z-10" />
               <div
-                className="relative overflow-hidden min-h-[360px] sm:min-h-0"
+                className="relative overflow-hidden min-h-[300px] sm:min-h-0"
                 style={{ background: t.bg }}
               >
                 <div

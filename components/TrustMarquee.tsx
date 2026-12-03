@@ -21,7 +21,7 @@ export default function TrustMarquee() {
       <div className="container-x">
         <div className="grid lg:grid-cols-12 gap-8 mb-14 items-end">
           <div className="lg:col-span-7">
-            <div className="eyebrow mb-4">03 · The Range</div>
+            <div className="eyebrow mb-4">The Range</div>
             <h2 className="heading-display text-ink-900 text-[40px] md:text-[56px] lg:text-[68px] text-balance">
               Straight from the game <span className="text-primary">into the can.</span>
             </h2>

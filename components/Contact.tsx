@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight, Mail, Phone, CheckCircle2 } from "lucide-react";
 
-export default function Contact() {
+export default function Contact({ showHeading = true }: { showHeading?: boolean }) {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
@@ -23,7 +23,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative isolate bg-white py-20 lg:py-28">
       <div className="container-x">
-        {/* Mission band */}
+        {showHeading && (
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -31,7 +31,7 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           className="max-w-4xl mx-auto text-center mb-16 lg:mb-20"
         >
-          <div className="eyebrow mb-5">07 · Contact</div>
+          <div className="eyebrow mb-5">Contact</div>
           <h2 className="heading-display text-ink-900 text-[40px] md:text-[56px] lg:text-[68px] text-balance leading-[1.05]">
             Talk to the <span className="text-primary">UK trade team.</span>
           </h2>
@@ -41,6 +41,7 @@ export default function Contact() {
             to help. Submit your enquiry and a member of our team will be in touch.
           </p>
         </motion.div>
+        )}
 
         {/* Contact grid */}
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">

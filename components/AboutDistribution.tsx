@@ -102,7 +102,7 @@ export default function AboutDistribution() {
         >
           {/* Top row: eyebrow + logo badge */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-8 pb-8 border-b border-line">
-            <div className="eyebrow">06 · Why Urban Pouch</div>
+            <div className="eyebrow">Why Urban Pouch</div>
             <div className="flex items-center gap-3 bg-white border border-line px-5 py-3 self-start sm:self-auto">
               <span className="h-2 w-2 bg-primary" />
               <Image src="/Images/urban-pouch-logo.png" alt="Urban Pouch" width={150} height={34} className="object-contain" />

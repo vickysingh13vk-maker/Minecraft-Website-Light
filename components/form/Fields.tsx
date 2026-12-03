@@ -147,8 +147,7 @@ export function Consent() {
         className="mt-1 h-4 w-4 border border-ink-300 accent-primary"
       />
       <label htmlFor="consent" className="text-sm text-ink-500 leading-relaxed">
-        I agree to be contacted by Urban Pouch regarding my enquiry, and accept the
-        privacy policy.
+        I agree to be contacted by Urban Pouch regarding my enquiry.
       </label>
     </div>
   );

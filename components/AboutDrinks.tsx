@@ -23,7 +23,7 @@ export default function AboutDrinks() {
       <div className="container-x relative z-10">
         <div className="grid lg:grid-cols-12 gap-8 mb-16 items-end">
           <div className="lg:col-span-7">
-            <div className="eyebrow mb-4">02 · The World&apos;s Biggest Game</div>
+            <div className="eyebrow mb-4">The World&apos;s Biggest Game</div>
             <h2 className="heading-display text-ink-900 text-[40px] md:text-[56px] lg:text-[68px] text-balance">
               Built around one of the <span className="text-primary">world&apos;s biggest games.</span>
             </h2>

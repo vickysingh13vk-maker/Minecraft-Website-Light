@@ -22,7 +22,7 @@ export default function ProductsPage() {
         subtitle="Officially licensed fruit juice drinks with no added sugar*. Pick a flavour to see more."
         crumbs={[{ label: "Products" }]}
       />
-      <FeaturedProducts />
+      <FeaturedProducts showHeader={false} />
       <CTABand />
     </PageShell>
   );

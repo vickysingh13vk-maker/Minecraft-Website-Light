@@ -46,7 +46,7 @@ export default function FinalCTA() {
             <div className="inline-flex items-center gap-3 mb-6">
               <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
               <span className="text-[11px] uppercase tracking-[0.28em] font-semibold text-primary">
-                08 · The Adventure Starts Here
+                The Adventure Starts Here
               </span>
             </div>
 

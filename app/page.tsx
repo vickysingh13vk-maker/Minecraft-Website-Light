@@ -16,11 +16,11 @@ export default function Page() {
     <main className="relative min-h-screen overflow-hidden bg-white text-ink-900">
       <Nav />
       <Hero />
-      <AboutDrinks />
-      <Highlights />
-      <HomeGallery />
-      <TrustMarquee />
       <FeaturedProducts />
+      <Highlights />
+      <AboutDrinks />
+      <TrustMarquee />
+      <HomeGallery />
       <Partnership />
       <AboutDistribution />
       <Contact />
