@@ -121,6 +121,7 @@ export function FooterBar() {
             ["Products", "/products"],
             ["Find a Store", "/stores"],
             ["About", "/about"],
+            ["Gallery", "/gallery"],
             ["Trade", "/trade"],
             ["FAQ", "/faq"],
             ["Contact", "/contact"],

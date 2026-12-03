@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/stores", "weekly", 0.7],
     ["/trade", "monthly", 0.8],
     ["/about", "monthly", 0.6],
+    ["/gallery", "monthly", 0.5],
     ["/faq", "monthly", 0.6],
     ["/contact", "monthly", 0.6],
     ["/quote/b2b", "monthly", 0.7],
