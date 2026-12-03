@@ -90,3 +90,8 @@ public/fonts/MinecraftTen.ttf
 - Open Graph + Twitter cards
 - `Organization` JSON-LD with UK postal address + contact point
 - Canonical URL + `en-GB` locale
+
+## Store locator (`/stores`)
+
+Uses the Google Maps JavaScript API when `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` is set (copy `.env.example` to `.env.local`),
+otherwise falls back to OpenStreetMap via Leaflet. Store data lives in `lib/stores.ts` (currently sample data).

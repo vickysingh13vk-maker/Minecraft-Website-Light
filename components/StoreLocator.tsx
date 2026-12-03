@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MapPin, Search } from "lucide-react";
-import type { Map as LMap, Marker } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import { stores, type Store } from "@/lib/stores";
@@ -12,13 +11,155 @@ const GREEN = "#44A148";
 const pinSvg = (active: boolean) =>
   `<svg width="30" height="40" viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg"><path d="M15 0C6.7 0 0 6.5 0 14.6 0 25 15 40 15 40s15-15 15-25.4C30 6.5 23.3 0 15 0z" fill="${active ? "#2E6B22" : GREEN}"/><circle cx="15" cy="14.5" r="5.5" fill="#fff"/></svg>`;
 
+type Adapter = {
+  setStores: (list: Store[], query: string) => void;
+  focus: (s: Store, onSelect?: () => void) => void;
+  destroy: () => void;
+};
+
+const GOOGLE_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+
+async function createGoogleAdapter(el: HTMLElement, onSelect: (id: number) => void): Promise<Adapter> {
+  const { setOptions, importLibrary } = await import("@googlemaps/js-api-loader");
+  const { MarkerClusterer } = await import("@googlemaps/markerclusterer");
+  setOptions({ key: GOOGLE_KEY!, v: "weekly", region: "GB", language: "en-GB" });
+  const { Map, InfoWindow } = (await importLibrary("maps")) as google.maps.MapsLibrary;
+  const { Marker } = (await importLibrary("marker")) as google.maps.MarkerLibrary;
+
+  const map = new Map(el, {
+    center: { lat: 54.2, lng: -3.2 },
+    zoom: 6,
+    mapTypeControl: false,
+    streetViewControl: false,
+    fullscreenControl: true,
+  });
+  const info = new InfoWindow();
+  const byId = new globalThis.Map<number, google.maps.Marker>();
+  let clusterer: InstanceType<typeof MarkerClusterer> | null = null;
+
+  const open = (s: Store, mk: google.maps.Marker) => {
+    info.setContent(`<strong>${s.name}</strong><br/>${s.street}<br/>${s.city} ${s.postcode}`);
+    info.open({ map, anchor: mk });
+  };
+
+  return {
+    setStores(list, query) {
+      clusterer?.clearMarkers();
+      byId.clear();
+      const icon = {
+        url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(pinSvg(false)),
+        scaledSize: new google.maps.Size(30, 40),
+        anchor: new google.maps.Point(15, 40),
+      };
+      const markers = list.map((s) => {
+        const mk = new Marker({ position: { lat: s.lat, lng: s.lng }, title: s.name, icon });
+        mk.addListener("click", () => {
+          onSelect(s.id);
+          open(s, mk);
+        });
+        byId.set(s.id, mk);
+        return mk;
+      });
+      clusterer = new MarkerClusterer({
+        map,
+        markers,
+        renderer: {
+          render: ({ count, position }) =>
+            new Marker({
+              position,
+              zIndex: 1000 + count,
+              label: { text: String(count), color: "#fff", fontWeight: "700", fontSize: "13px" },
+              icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 20,
+                fillColor: GREEN,
+                fillOpacity: 1,
+                strokeColor: GREEN,
+                strokeOpacity: 0.35,
+                strokeWeight: 8,
+              },
+            }),
+        },
+      });
+      if (list.length) {
+        const bounds = new google.maps.LatLngBounds();
+        list.forEach((s) => bounds.extend({ lat: s.lat, lng: s.lng }));
+        map.fitBounds(bounds, 48);
+        if (query.trim() && list.length === 1) google.maps.event.addListenerOnce(map, "idle", () => map.setZoom(13));
+      }
+    },
+    focus(s) {
+      const mk = byId.get(s.id);
+      map.panTo({ lat: s.lat, lng: s.lng });
+      map.setZoom(14);
+      if (mk) open(s, mk);
+    },
+    destroy() {
+      clusterer?.clearMarkers();
+      info.close();
+    },
+  };
+}
+
+async function createLeafletAdapter(el: HTMLElement, onSelect: (id: number) => void): Promise<Adapter> {
+  const leaflet = (await import("leaflet")).default;
+  (window as any).L = leaflet;
+  await import("leaflet.markercluster");
+  const map = leaflet.map(el, { scrollWheelZoom: true }).setView([54.2, -3.2], 6);
+  leaflet
+    .tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    })
+    .addTo(map);
+  const byId = new globalThis.Map<number, any>();
+  let cluster: any = null;
+
+  return {
+    setStores(list, query) {
+      if (cluster) map.removeLayer(cluster);
+      byId.clear();
+      cluster = (leaflet as any).markerClusterGroup({
+        maxClusterRadius: 50,
+        iconCreateFunction: (c: any) =>
+          leaflet.divIcon({
+            html: `<div style="background:${GREEN};color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 13px Inter,sans-serif;border:4px solid rgba(68,161,72,.35);background-clip:padding-box;box-shadow:0 2px 8px rgba(0,0,0,.25)">${c.getChildCount()}</div>`,
+            className: "",
+            iconSize: [40, 40],
+          }),
+      });
+      list.forEach((s) => {
+        const mk = leaflet.marker([s.lat, s.lng], {
+          icon: leaflet.divIcon({ html: pinSvg(false), className: "", iconSize: [30, 40], iconAnchor: [15, 40], popupAnchor: [0, -36] }),
+          title: s.name,
+        });
+        mk.bindPopup(`<strong>${s.name}</strong><br/>${s.street}<br/>${s.city} ${s.postcode}`);
+        mk.on("click", () => onSelect(s.id));
+        byId.set(s.id, mk);
+        cluster.addLayer(mk);
+      });
+      map.addLayer(cluster);
+      if (list.length) {
+        map.fitBounds(leaflet.latLngBounds(list.map((s) => [s.lat, s.lng] as [number, number])).pad(0.2), {
+          maxZoom: query.trim() ? 13 : 6,
+        });
+      }
+    },
+    focus(s) {
+      const mk = byId.get(s.id);
+      if (mk && cluster) cluster.zoomToShowLayer(mk, () => mk.openPopup());
+    },
+    destroy() {
+      map.remove();
+    },
+  };
+}
+
 export default function StoreLocator() {
   const mapEl = useRef<HTMLDivElement>(null);
-  const map = useRef<LMap | null>(null);
-  const markers = useRef<Map<number, Marker>>(new Map());
-  const clusterRef = useRef<any>(null);
-  const L = useRef<any>(null);
+  const adapter = useRef<Adapter | null>(null);
   const [ready, setReady] = useState(false);
+  const [error, setError] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<number | null>(null);
 
@@ -30,74 +171,38 @@ export default function StoreLocator() {
     );
   }, [query]);
 
-  // init map once
   useEffect(() => {
     let cancelled = false;
+    let created: Adapter | null = null;
     (async () => {
-      const leaflet = (await import("leaflet")).default;
-      (window as any).L = leaflet;
-      await import("leaflet.markercluster");
-      if (cancelled || !mapEl.current || map.current) return;
-      L.current = leaflet;
-      const m = leaflet.map(mapEl.current, { scrollWheelZoom: true }).setView([54.2, -3.2], 6);
-      leaflet
-        .tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 18,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        })
-        .addTo(m);
-      map.current = m;
-      setReady(true);
+      if (!mapEl.current) return;
+      try {
+        const make = GOOGLE_KEY ? createGoogleAdapter : createLeafletAdapter;
+        created = await make(mapEl.current, setActive);
+        if (cancelled) {
+          created.destroy();
+          return;
+        }
+        adapter.current = created;
+        setReady(true);
+      } catch {
+        if (!cancelled) setError(true);
+      }
     })();
     return () => {
       cancelled = true;
-      map.current?.remove();
-      map.current = null;
+      created?.destroy();
+      adapter.current = null;
     };
   }, []);
 
-  // (re)build markers when results change
   useEffect(() => {
-    const m = map.current;
-    const leaflet = L.current;
-    if (!ready || !m || !leaflet) return;
-    if (clusterRef.current) m.removeLayer(clusterRef.current);
-    markers.current.clear();
-
-    const cluster = (leaflet as any).markerClusterGroup({
-      maxClusterRadius: 50,
-      iconCreateFunction: (c: any) =>
-        leaflet.divIcon({
-          html: `<div style="background:${GREEN};color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 13px Inter,sans-serif;border:4px solid rgba(68,161,72,.35);background-clip:padding-box;box-shadow:0 2px 8px rgba(0,0,0,.25)">${c.getChildCount()}</div>`,
-          className: "",
-          iconSize: [40, 40],
-        }),
-    });
-    results.forEach((s) => {
-      const mk = leaflet.marker([s.lat, s.lng], {
-        icon: leaflet.divIcon({ html: pinSvg(false), className: "", iconSize: [30, 40], iconAnchor: [15, 40], popupAnchor: [0, -36] }),
-        title: s.name,
-      });
-      mk.bindPopup(
-        `<strong>${s.name}</strong><br/>${s.street}<br/>${s.city} ${s.postcode}`
-      );
-      mk.on("click", () => setActive(s.id));
-      markers.current.set(s.id, mk);
-      cluster.addLayer(mk);
-    });
-    m.addLayer(cluster);
-    clusterRef.current = cluster;
-
-    if (results.length) {
-      m.fitBounds(leaflet.latLngBounds(results.map((s) => [s.lat, s.lng])).pad(0.2), { maxZoom: query.trim() ? 13 : 6 });
-    }
+    if (ready) adapter.current?.setStores(results, query);
   }, [results, ready, query]);
 
   function focusStore(s: Store) {
     setActive(s.id);
-    const mk = markers.current.get(s.id);
-    const cluster = clusterRef.current;
-    if (mk && cluster) cluster.zoomToShowLayer(mk, () => mk.openPopup());
+    adapter.current?.focus(s);
   }
 
   return (
@@ -154,6 +259,11 @@ export default function StoreLocator() {
 
       <div className="relative min-h-[360px] lg:min-h-[600px] border border-line">
         <div ref={mapEl} className="absolute inset-0 z-0" role="region" aria-label="Map of stockists" />
+        {error && (
+          <div className="absolute inset-0 z-10 grid place-items-center bg-bg-100 p-6 text-center text-sm text-ink-500">
+            The map couldn&apos;t be loaded. Please check your connection and try again.
+          </div>
+        )}
       </div>
     </div>
   );
