@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MapPin, Search } from "lucide-react";
+import { MapPin, Navigation, Search } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
-import { stores, type Store } from "@/lib/stores";
+import { stores, directionsUrl, type Store } from "@/lib/stores";
 
 const GREEN = "#44A148";
 
@@ -38,7 +38,7 @@ async function createGoogleAdapter(el: HTMLElement, onSelect: (id: number) => vo
   let clusterer: InstanceType<typeof MarkerClusterer> | null = null;
 
   const open = (s: Store, mk: google.maps.Marker) => {
-    info.setContent(`<strong>${s.name}</strong><br/>${s.street}<br/>${s.city} ${s.postcode}`);
+    info.setContent(`<strong>${s.name}</strong><br/>${s.area ? s.area + "<br/>" : ""}${s.city} ${s.postcode}<br/><a href="${directionsUrl(s)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-weight:700;color:#44A148">Navigate →</a>`);
     info.open({ map, anchor: mk });
   };
 
@@ -133,7 +133,7 @@ async function createLeafletAdapter(el: HTMLElement, onSelect: (id: number) => v
           icon: leaflet.divIcon({ html: pinSvg(false), className: "", iconSize: [30, 40], iconAnchor: [15, 40], popupAnchor: [0, -36] }),
           title: s.name,
         });
-        mk.bindPopup(`<strong>${s.name}</strong><br/>${s.street}<br/>${s.city} ${s.postcode}`);
+        mk.bindPopup(`<strong>${s.name}</strong><br/>${s.area ? s.area + "<br/>" : ""}${s.city} ${s.postcode}<br/><a href="${directionsUrl(s)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-weight:700;color:#44A148">Navigate →</a>`);
         mk.on("click", () => onSelect(s.id));
         byId.set(s.id, mk);
         cluster.addLayer(mk);
@@ -167,7 +167,7 @@ export default function StoreLocator() {
     const q = query.trim().toLowerCase().replace(/\s+/g, "");
     if (!q) return stores;
     return stores.filter((s) =>
-      `${s.name}${s.street}${s.city}${s.postcode}`.toLowerCase().replace(/\s+/g, "").includes(q)
+      `${s.name}${s.area}${s.city}${s.postcode}`.toLowerCase().replace(/\s+/g, "").includes(q)
     );
   }, [query]);
 
@@ -233,25 +233,36 @@ export default function StoreLocator() {
         <ul className="mt-2 border-t border-line overflow-y-auto max-h-[420px] lg:max-h-[520px]">
           {results.length === 0 && (
             <li className="py-8 text-sm text-ink-500">
-              No stores found for &ldquo;{query}&rdquo;. Try a town or the start of a postcode, like M1 or SW9.
+              No stores found for &ldquo;{query}&rdquo;. Try a town or the start of a postcode, like SA1 or UB6.
             </li>
           )}
           {results.map((s) => (
-            <li key={s.id} className="border-b border-line">
+            <li key={s.id} className="border-b border-line flex items-stretch">
               <button
                 onClick={() => focusStore(s)}
-                className={`w-full text-left flex gap-4 px-2 py-4 transition-colors ${active === s.id ? "bg-primary/5" : "hover:bg-bg-100"}`}
+                className={`flex-1 text-left flex gap-4 px-2 py-4 transition-colors ${active === s.id ? "bg-primary/5" : "hover:bg-bg-100"}`}
               >
                 <MapPin size={22} className="shrink-0 text-primary mt-0.5" />
                 <span className="text-[14px] leading-snug text-ink-700">
                   <strong className="block text-ink-900 text-[15px]">{s.name}</strong>
-                  {s.street}
-                  <br />
+                  {s.area && (
+                    <>
+                      {s.area}
+                      <br />
+                    </>
+                  )}
                   {s.city} {s.postcode}
-                  <br />
-                  United Kingdom
                 </span>
               </button>
+              <a
+                href={directionsUrl(s)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Navigate to ${s.name}`}
+                className="shrink-0 self-center mr-2 inline-flex items-center gap-1.5 border border-primary px-3 py-2 text-[13px] font-bold text-primary hover:bg-primary hover:text-white transition-colors"
+              >
+                <Navigation size={14} /> Navigate
+              </a>
             </li>
           ))}
         </ul>

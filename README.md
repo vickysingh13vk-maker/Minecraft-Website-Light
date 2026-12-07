@@ -94,4 +94,4 @@ public/fonts/MinecraftTen.ttf
 ## Store locator (`/stores`)
 
 Uses the Google Maps JavaScript API when `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` is set (copy `.env.example` to `.env.local`),
-otherwise falls back to OpenStreetMap via Leaflet. Store data lives in `lib/stores.ts` (currently sample data).
+otherwise falls back to OpenStreetMap via Leaflet. Store data lives in `lib/stores.ts` (real stockists, geocoded from postcodes).

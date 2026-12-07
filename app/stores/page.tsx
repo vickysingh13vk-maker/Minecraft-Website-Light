@@ -29,7 +29,7 @@ export default function StoresPage() {
       <section className="container-x py-10 lg:py-14">
         <StoreLocator />
         <p className="mt-6 text-xs text-ink-400">
-          Sample stockist data shown for preview. Final store list to be confirmed.
+          Pins show the approximate location (postcode area) of each stockist. Tap Navigate for directions in Google Maps.
         </p>
       </section>
     </PageShell>
