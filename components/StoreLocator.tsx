@@ -38,7 +38,7 @@ async function createGoogleAdapter(el: HTMLElement, onSelect: (id: number) => vo
   let clusterer: InstanceType<typeof MarkerClusterer> | null = null;
 
   const open = (s: Store, mk: google.maps.Marker) => {
-    info.setContent(`<strong>${s.name}</strong><br/>${s.area && s.area !== s.name ? s.area + "<br/>" : ""}${s.city} ${s.postcode}<br/><a href="${directionsUrl(s)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-weight:700;color:#44A148">Navigate →</a>`);
+    info.setContent(`<strong>${s.name}</strong><br/>${s.area ? s.area + "<br/>" : ""}${s.city} ${s.postcode}<br/><a href="${directionsUrl(s)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-weight:700;color:#44A148">Navigate →</a>`);
     info.open({ map, anchor: mk });
   };
 
@@ -133,7 +133,7 @@ async function createLeafletAdapter(el: HTMLElement, onSelect: (id: number) => v
           icon: leaflet.divIcon({ html: pinSvg(false), className: "", iconSize: [30, 40], iconAnchor: [15, 40], popupAnchor: [0, -36] }),
           title: s.name,
         });
-        mk.bindPopup(`<strong>${s.name}</strong><br/>${s.area && s.area !== s.name ? s.area + "<br/>" : ""}${s.city} ${s.postcode}<br/><a href="${directionsUrl(s)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-weight:700;color:#44A148">Navigate →</a>`);
+        mk.bindPopup(`<strong>${s.name}</strong><br/>${s.area ? s.area + "<br/>" : ""}${s.city} ${s.postcode}<br/><a href="${directionsUrl(s)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-weight:700;color:#44A148">Navigate →</a>`);
         mk.on("click", () => onSelect(s.id));
         byId.set(s.id, mk);
         cluster.addLayer(mk);
@@ -245,7 +245,7 @@ export default function StoreLocator() {
                 <MapPin size={22} className="shrink-0 text-primary mt-0.5" />
                 <span className="text-[14px] leading-snug text-ink-700">
                   <strong className="block text-ink-900 text-[15px]">{s.name}</strong>
-                  {s.area && s.area !== s.name && (
+                  {s.area && (
                     <>
                       {s.area}
                       <br />
