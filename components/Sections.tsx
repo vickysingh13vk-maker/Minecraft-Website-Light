@@ -61,16 +61,21 @@ export function FlavourSpotlight() {
           {products.map((product) => (
             <div
               key={product.slug}
-              className={product.nutrition ? "blue-note" : "tropical-note"}
+              className={
+                product.slug === "tropical" ? "tropical-note" : "blue-note"
+              }
             >
               <h3>{product.name}</h3>
               <p>{product.body}</p>
-              {product.nutrition && <p>2.8 g sugars and 13 kcal per 100 ml.</p>}
+              <p>
+                57 kJ (13 kcal) · 3.1 g carbohydrate · 2.8 g sugars per 100 ml.
+                No added sugar.
+              </p>
               <Link
                 className="btn secondary"
                 href={`/products/${product.slug}#nutrition`}
               >
-                {product.nutrition ? "Nutrition facts" : "What’s inside?"} →
+                Nutrition facts →
               </Link>
             </div>
           ))}

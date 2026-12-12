@@ -15,6 +15,16 @@ export type Product = {
   nutrition?: { label: string; value: string; indent?: boolean }[];
 };
 
+export const sharedNutrition = [
+  { label: "Energy", value: "57 kJ (13 kcal)" },
+  { label: "Fat", value: "0 g" },
+  { label: "of which saturates", value: "0 g", indent: true },
+  { label: "Carbohydrate", value: "3.1 g" },
+  { label: "of which sugars", value: "2.8 g", indent: true },
+  { label: "Protein", value: "0 g" },
+  { label: "Salt", value: "0 g" },
+];
+
 export const products: Product[] = [
   {
     slug: "chorus-fruit-golden-apple-melon",
@@ -41,15 +51,7 @@ export const products: Product[] = [
       "Only 2.8g sugar per 100ml",
       "The extra power-up for Minecraft fans",
     ],
-    nutrition: [
-      { label: "Energy", value: "57 kJ (13 kcal)" },
-      { label: "Fat", value: "0 g" },
-      { label: "of which saturates", value: "0 g", indent: true },
-      { label: "Carbohydrate", value: "3.1 g" },
-      { label: "of which sugars", value: "2.8 g", indent: true },
-      { label: "Protein", value: "0 g" },
-      { label: "Salt", value: "0 g" },
-    ],
+    nutrition: sharedNutrition,
     bg: "linear-gradient(180deg, #EAF5FF 0%, #CFE8FA 100%)",
     accent: "#2A9DE0",
   },
@@ -60,17 +62,18 @@ export const products: Product[] = [
     tag: "Yellow can",
     name: "Tropical",
     flavor: "Fruit juice drink",
-    body: "A bright tropical fruit blend. Look for the yellow can and serve it ice cold.",
-    long: "Fancy something tropical? Chill the yellow can in the fridge or pack it in a cool bag for your next day out.",
+    body: "The same refreshing Minecraft soft drink, in a tropical-themed yellow can.",
+    long: "Radlberger Minecraft Tropical is a 330 ml soft drink. Its published nutrition values match the Chorus Fruit Golden Apple Melon flavour. Serve chilled.",
     highlights: [
       { k: "No Added", v: "Sugar*" },
-      { k: "Fruit", v: "Juice Drink" },
-      { k: "330 ml", v: "Per can" },
+      { k: "13 kcal", v: "Per 100 ml" },
+      { k: "2.8 g", v: "Sugars per 100 ml" },
     ],
     details: [
       { k: "Format", v: "330ml can" },
       { k: "Serving", v: "Best served chilled" },
     ],
+    nutrition: sharedNutrition,
     bg: "linear-gradient(180deg, #FFF8E1 0%, #FFE9A8 100%)",
     accent: "#F5B81F",
   },

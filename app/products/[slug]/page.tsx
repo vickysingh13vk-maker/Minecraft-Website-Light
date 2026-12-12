@@ -41,38 +41,32 @@ export default function Page(props: Props) {
         <div>
           <h2>What’s inside?</h2>
           <p>
-            {p.nutrition
-              ? "Made with 30% apple juice and natural flavours."
-              : "Check your Tropical can for the full nutrition table."}{" "}
-            Read the label for ingredients and allergens.
+            {p.slug === "chorus-fruit-golden-apple-melon"
+              ? "Apple, grape and watermelon flavour with 30% apple juice."
+              : "Radlberger describes Tropical as a soft drink. Check the can label for its full flavour description and ingredients."}{" "}
+            The published nutrition values are the same for both flavours. Read
+            the label for ingredients and allergens.
           </p>
           <Link className="underlined" href="/contact">
             Ask about this drink →
           </Link>
         </div>
-        {p.nutrition ? (
-          <table>
-            <thead>
-              <tr>
-                <th>Typical values</th>
-                <th>Per 100 ml</th>
+        <table>
+          <thead>
+            <tr>
+              <th>Typical values</th>
+              <th>Per 100 ml</th>
+            </tr>
+          </thead>
+          <tbody>
+            {p.nutrition?.map((n) => (
+              <tr key={n.label}>
+                <td>{n.label}</td>
+                <td>{n.value}</td>
               </tr>
-            </thead>
-            <tbody>
-              {p.nutrition.map((n) => (
-                <tr key={n.label}>
-                  <td>{n.label}</td>
-                  <td>{n.value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ) : (
-          <img
-            src="/Images/gallery/gaming-setup.webp"
-            alt="Minecraft Drinks on a gaming desk"
-          />
-        )}
+            ))}
+          </tbody>
+        </table>
       </section>
       <div className="buy">
         <h2>Try the {other.tag.toLowerCase()}</h2>
