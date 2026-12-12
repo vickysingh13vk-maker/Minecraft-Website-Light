@@ -9,6 +9,30 @@ const g = (n: string, alt: string, w: number, h: number): GalleryImage => ({
 
 export const gallery: GalleryImage[] = [
   g(
+    "tropical-picnic",
+    "Tropical can with mango and pineapple at a sunny park picnic",
+    1024,
+    1024,
+  ),
+  g(
+    "tropical-pool",
+    "Chilled Tropical can and tropical fruit beside a swimming pool",
+    1024,
+    1024,
+  ),
+  g(
+    "tropical-gamer",
+    "Tropical can with fruit on a Minecraft-inspired gaming desk",
+    1024,
+    1024,
+  ),
+  g(
+    "tropical-beach",
+    "Tropical can chilled in an ice cooler at a sunny picnic",
+    1024,
+    1024,
+  ),
+  g(
     "tropical-summer",
     "Yellow Tropical can with mango and orange at a sunny picnic",
     1672,
