@@ -1002,7 +1002,7 @@ header {
   }
 }
 
-/* Keep the new Tropical campaign banners at their native wide banner ratio. */
+/* Show both Tropical campaign images in consistent square tiles. */
 .tropical-banners {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
@@ -1010,7 +1010,7 @@ header {
 .tropical-banners > img {
   display: block;
   width: 100%;
-  aspect-ratio: 1672 / 941;
+  aspect-ratio: 1 / 1;
   height: auto;
   object-fit: cover;
 }
