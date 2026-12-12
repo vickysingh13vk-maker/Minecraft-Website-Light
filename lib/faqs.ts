@@ -1,18 +1,26 @@
 export const faqs = [
   {
-    q: "Who distributes Minecraft Drinks in the UK?",
-    a: "Urban Pouch is the official UK distribution partner for Minecraft Drinks.",
+    q: "Where can I buy Minecraft Drinks?",
+    a: "Search by town or postcode in the UK store finder. Check with the shop for your chosen flavour.",
   },
   {
-    q: "Are Minecraft Drinks officially licensed?",
-    a: "Yes. Minecraft Drinks are officially licensed products inspired by the Minecraft universe.",
+    q: "Which can is which?",
+    a: "Blue is Chorus Fruit Golden Apple Melon. Yellow is Tropical. Both come in 330 ml cans.",
   },
   {
-    q: "How can I request trade pricing?",
-    a: "Submit the contact form above and our team will be in touch.",
+    q: "Do the drinks contain sugar?",
+    a: "Both contain naturally occurring sugars and have no added sugar. Chorus Fruit Golden Apple Melon contains 2.8 g of sugars per 100 ml. Check the Tropical can for its values.",
   },
   {
-    q: "Which areas of the UK do you cover?",
-    a: "We support businesses across England, Scotland, Wales and Northern Ireland.",
+    q: "Where can I check ingredients and allergens?",
+    a: "Read the label on your chosen can for the full ingredients, allergens and nutrition information.",
+  },
+  {
+    q: "Are both flavours officially licensed?",
+    a: "Yes. Both Tropical and Chorus Fruit Golden Apple Melon are officially licensed Minecraft fruit juice drinks.",
+  },
+  {
+    q: "Is there an age restriction?",
+    a: "Yes. These drinks are not for sale to anyone under 16.",
   },
 ];

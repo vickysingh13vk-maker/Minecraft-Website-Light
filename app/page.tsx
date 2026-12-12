@@ -1,31 +1,32 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Highlights from "@/components/Highlights";
-import HomeGallery from "@/components/HomeGallery";
-import TrustMarquee from "@/components/TrustMarquee";
-import FeaturedProducts from "@/components/FeaturedProducts";
-import AboutDrinks from "@/components/AboutDrinks";
-import AboutDistribution from "@/components/AboutDistribution";
+import {
+  Hero,
+  NutritionSpotlight,
+  Story,
+  Highlights,
+  FindStore,
+} from "@/components/Sections";
+import Flavours from "@/components/Flavours";
+import GalleryGrid from "@/components/GalleryGrid";
 import Partnership from "@/components/Partnership";
 import Contact from "@/components/Contact";
-import FinalCTA from "@/components/FinalCTA";
-import Footer from "@/components/Footer";
-
+import Questions from "@/components/Questions";
+export const metadata = {
+  description: "Discover both flavours and find Minecraft Drinks near you.",
+  alternates: { canonical: "/" },
+};
 export default function Page() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-white text-ink-900">
-      <Nav />
+    <>
       <Hero />
-      <FeaturedProducts />
+      <Flavours />
+      <NutritionSpotlight />
+      <Story />
       <Highlights />
-      <AboutDrinks />
-      <TrustMarquee />
-      <HomeGallery />
+      <GalleryGrid />
       <Partnership />
-      <AboutDistribution />
       <Contact />
-      <FinalCTA />
-      <Footer />
-    </main>
+      <FindStore />
+      <Questions />
+    </>
   );
 }

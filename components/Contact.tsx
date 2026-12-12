@@ -1,260 +1,120 @@
 "use client";
-
-/* Mission band + email signup — Suorin-style closing pre-footer block. */
-
-import { motion } from "framer-motion";
 import { useState } from "react";
-import { ArrowRight, Mail, Phone, CheckCircle2 } from "lucide-react";
-
-export default function Contact({ showHeading = true }: { showHeading?: boolean }) {
-  const [sent, setSent] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [email, setEmail] = useState("");
-
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSent(true);
-    }, 900);
-  };
-
+import Link from "next/link";
+const topics = [
+  [
+    "Local shops",
+    "Looking for a particular flavour?",
+    "Check with your local shop before travelling. The store finder doesn’t show live stock.",
+  ],
+  [
+    "Ingredients",
+    "What’s in your can?",
+    "Check the label for ingredients and allergens. Tell us the flavour if you need help reading the label.",
+  ],
+  [
+    "Can issues",
+    "Something wrong with your drink?",
+    "Keep the can. Include the batch code, best-before date, shop and purchase date in your message. You can attach a photo in your email app.",
+  ],
+  [
+    "Feedback",
+    "Which flavour would you like next?",
+    "Tell us which can you tried, what you liked and what you’d like to taste next.",
+  ],
+  [
+    "Something else",
+    "Have another question?",
+    "Tell us how we can help below.",
+  ],
+];
+export default function Contact({ full = false }) {
+  const [topic, setTopic] = useState(0);
+  const Heading = full ? "h1" : "h2";
   return (
-    <section id="contact" className="relative isolate bg-white py-20 lg:py-28">
-      <div className="container-x">
-        {showHeading && (
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl mx-auto text-center mb-16 lg:mb-20"
-        >
-          <div className="eyebrow mb-5">Contact</div>
-          <h2 className="heading-display text-ink-900 text-[40px] md:text-[56px] lg:text-[68px] text-balance leading-[1.05]">
-            Talk to the <span className="text-primary">UK trade team.</span>
-          </h2>
-          <p className="mt-7 text-lg md:text-xl text-ink-500 leading-relaxed max-w-2xl mx-auto">
-            Interested in Minecraft Drinks? Whether you&apos;re looking to stock the range, discuss
-            partnership opportunities or learn more about product availability, our team is ready
-            to help. Submit your enquiry and a member of our team will be in touch.
-          </p>
-        </motion.div>
-        )}
-
-        {/* Contact grid */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left: contact rows */}
-          <div className="lg:col-span-5">
-            <div className="eyebrow-dark mb-4">Get In Touch</div>
-            <p className="mt-2 text-ink-500 text-lg leading-relaxed max-w-md">
-              Retailer, wholesaler, hospitality or e-commerce — our team responds within 24 hours
-              with product information and trade pricing.
-            </p>
-
-            <div className="mt-10 space-y-px bg-line rounded-2xl overflow-hidden border border-line">
-              {[
-                { icon: Mail, label: "Trade enquiries", val: "team@urbanpouch.co.uk" },
-                { icon: Phone, label: "Phone", val: "+44 (0)20 3970 0000" },
-              ].map((r) => {
-                const Icon = r.icon;
-                return (
-                  <div key={r.label} className="flex items-center gap-4 bg-white p-5">
-                    <span className="grid h-11 w-11 place-items-center rounded-full bg-primary/10 text-primary">
-                      <Icon size={18} strokeWidth={2.2} />
-                    </span>
-                    <div>
-                      <div className="text-[10px] uppercase tracking-[0.22em] font-semibold text-ink-400">
-                        {r.label}
-                      </div>
-                      <div className="mt-0.5 text-ink-900 font-medium">{r.val}</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-8 inline-flex items-center gap-2 text-sm text-ink-500">
-              <span className="h-2 w-2 bg-primary rounded-full animate-pulse" />
-              Team online · Mon–Fri 08:00–18:00 GMT
-            </div>
+    <>
+      <div className="sky">
+        <section id="support" className="aligned">
+          <span className="intro">Urban Pouch support</span>
+          <Heading className="title">How can we help?</Heading>
+          <div className="tabs">
+            {topics.slice(0, 4).map(([title], i) => (
+              <button
+                key={title}
+                aria-pressed={topic === i}
+                onClick={() => setTopic(i)}
+              >
+                {title}
+              </button>
+            ))}
           </div>
-
-          {/* Right: form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-7"
-          >
-            <div className="mc-frame p-7 md:p-10">
-              {!sent ? (
-                <form onSubmit={onSubmit} className="space-y-5">
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <Field label="Full name" name="name" placeholder="Jane Smith" required />
-                    <Field label="Company" name="company" placeholder="London Beverage Co." required />
-                  </div>
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <Field
-                      label="Work email"
-                      name="email"
-                      type="email"
-                      value={email}
-                      onChange={(v) => setEmail(v)}
-                      placeholder="jane@company.co.uk"
-                      required
-                    />
-                    <Field label="Phone" name="phone" placeholder="+44 20 0000 0000" />
-                  </div>
-                  <SelectField
-                    label="Business Type"
-                    name="type"
-                    options={[
-                      "Retailer",
-                      "Wholesaler",
-                      "Hospitality / On-Trade",
-                      "E-Commerce",
-                      "Other",
-                    ]}
-                  />
-                  <TextareaField
-                    label="Message"
-                    name="message"
-                    placeholder="Tell us about your business and how we can help…"
-                  />
-
-                  <div className="flex items-center gap-3 pt-2">
-                    <input
-                      type="checkbox"
-                      id="consent"
-                      required
-                      className="h-4 w-4 border border-ink-300 rounded accent-primary"
-                    />
-                    <label htmlFor="consent" className="text-sm text-ink-500">
-                      I agree to be contacted by Urban Pouch&apos;s trade team.
-                    </label>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="btn-mc w-full text-base"
-                    style={{ padding: "16px 24px" }}
-                  >
-                    {loading ? "Sending…" : "Request Trade Pricing"}
-                    {!loading && <ArrowRight size={16} />}
-                  </button>
-                </form>
-              ) : (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-12"
-                >
-                  <CheckCircle2 className="mx-auto h-16 w-16 text-primary" />
-                  <h3 className="mt-5 font-display text-2xl font-bold text-ink-900 tracking-tight">
-                    Trade pack on its way.
-                  </h3>
-                  <p className="mt-2 text-ink-500 max-w-md mx-auto">
-                    Our team will be in touch within 24 hours. Check your inbox for our latest UK
-                    volume sheet.
-                  </p>
-                </motion.div>
-              )}
-            </div>
-          </motion.div>
-        </div>
+          <div className="help" aria-live="polite">
+            <h3>{topics[topic][1]}</h3>
+            <p>
+              {topics[topic][2]}{" "}
+              {topic === 0 && <Link href="/stores">Find a store →</Link>}
+            </p>
+          </div>
+        </section>
       </div>
-    </section>
-  );
-}
-
-function Field({
-  label,
-  name,
-  type = "text",
-  placeholder,
-  required,
-  value,
-  onChange,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  placeholder?: string;
-  required?: boolean;
-  value?: string;
-  onChange?: (v: string) => void;
-}) {
-  return (
-    <label className="block">
-      <span className="text-[10px] uppercase tracking-[0.22em] font-semibold text-ink-500">
-        {label}
-        {required && <span className="text-primary ml-1">*</span>}
-      </span>
-      <input
-        type={type}
-        name={name}
-        required={required}
-        placeholder={placeholder}
-        value={value}
-        onChange={onChange ? (e) => onChange(e.target.value) : undefined}
-        className="mt-2 w-full bg-white border border-line rounded-xl px-4 py-3.5 text-ink-900 placeholder:text-ink-300 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15"
-      />
-    </label>
-  );
-}
-
-function SelectField({
-  label,
-  name,
-  options,
-}: {
-  label: string;
-  name: string;
-  options: string[];
-}) {
-  return (
-    <label className="block">
-      <span className="text-[10px] uppercase tracking-[0.22em] font-semibold text-ink-500">
-        {label}
-      </span>
-      <select
-        name={name}
-        className="mt-2 w-full bg-white border border-line rounded-xl px-4 py-3.5 text-ink-900 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-      >
-        {options.map((o) => (
-          <option key={o} value={o}>
-            {o}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
-
-function TextareaField({
-  label,
-  name,
-  placeholder,
-}: {
-  label: string;
-  name: string;
-  placeholder?: string;
-}) {
-  return (
-    <label className="block">
-      <span className="text-[10px] uppercase tracking-[0.22em] font-semibold text-ink-500">
-        {label}
-      </span>
-      <textarea
-        name={name}
-        rows={4}
-        placeholder={placeholder}
-        className="mt-2 w-full bg-white border border-line rounded-xl px-4 py-3.5 text-ink-900 placeholder:text-ink-300 outline-none resize-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-      />
-    </label>
+      <div className="band">
+        <section className="split" id="page-contact">
+          <div>
+            <span className="intro">Get in touch</span>
+            <h2>Ask about your drink</h2>
+            <p>
+              Have a question about a flavour or a can you bought? Tell the
+              Urban Pouch team what you’d like to know.
+            </p>
+            <a href="mailto:team@urbanpouch.co.uk">team@urbanpouch.co.uk</a>
+          </div>
+          <form
+            id="message"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              location.href =
+                "mailto:team@urbanpouch.co.uk?subject=" +
+                encodeURIComponent("Minecraft Drinks – " + topics[topic][0]) +
+                "&body=" +
+                encodeURIComponent(f.get("body") + "\n\n" + f.get("person"));
+            }}
+          >
+            <label>
+              Your name (optional)
+              <input name="person" autoComplete="given-name" maxLength={65} />
+            </label>
+            <label>
+              What’s it about?
+              <select
+                value={topic}
+                onChange={(e) => setTopic(Number(e.target.value))}
+              >
+                {topics.map(([name], i) => (
+                  <option key={name} value={i}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Message
+              <textarea
+                name="body"
+                rows={4}
+                required
+                maxLength={900}
+                placeholder="Which flavour are you asking about?"
+              />
+            </label>
+            <small>
+              This opens a draft in your email app. Review it there and press
+              Send.
+            </small>
+            <button>Open email draft →</button>
+          </form>
+        </section>
+      </div>
+    </>
   );
 }

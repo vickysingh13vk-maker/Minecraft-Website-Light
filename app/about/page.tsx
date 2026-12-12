@@ -1,33 +1,23 @@
-import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
-import PageHero from "@/components/PageHero";
-import AboutDrinks from "@/components/AboutDrinks";
+import {
+  Story,
+  Highlights,
+  NutritionSpotlight,
+  FindStore,
+} from "@/components/Sections";
 import Partnership from "@/components/Partnership";
-import AboutDistribution from "@/components/AboutDistribution";
-import CTABand from "@/components/CTABand";
-
-export const metadata: Metadata = {
-  title: "About Minecraft Drinks UK",
-  description:
-    "Learn about Minecraft Drinks and Urban Pouch, the official UK distribution partner: the brand, the partnership and how we support UK trade.",
+export const metadata = {
+  title: "Our story",
+  description: "Discover how Minecraft inspired the blue and yellow cans.",
   alternates: { canonical: "/about" },
-  openGraph: { url: "/about" },
 };
-
-export default function AboutPage() {
+export default function Page() {
   return (
-    <PageShell>
-      <PageHero
-        eyebrow="About"
-        title="The brand,"
-        highlight="the partner."
-        subtitle="Minecraft Drinks, distributed across the UK by Urban Pouch."
-        crumbs={[{ label: "About" }]}
-      />
-      <AboutDrinks />
+    <>
+      <Story full />
+      <Highlights />
+      <NutritionSpotlight />
       <Partnership />
-      <AboutDistribution />
-      <CTABand />
-    </PageShell>
+      <FindStore />
+    </>
   );
 }
