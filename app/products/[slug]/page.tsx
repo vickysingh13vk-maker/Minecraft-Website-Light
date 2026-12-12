@@ -68,6 +68,21 @@ export default function Page(props: Props) {
           </tbody>
         </table>
       </section>
+      {p.slug === "tropical" && (
+        <section className="band">
+          <h2 className="title">Tropical, your way</h2>
+          <div className="photos tropical-banners">
+            <img
+              src="/Images/gallery/tropical-summer.webp"
+              alt="Tropical can at a sunny picnic with mango and orange"
+            />
+            <img
+              src="/Images/gallery/tropical-gaming.webp"
+              alt="Tropical can on a Minecraft-inspired gaming desk"
+            />
+          </div>
+        </section>
+      )}
       <div className="buy">
         <h2>Try the {other.tag.toLowerCase()}</h2>
         <Link className="btn" href={"/products/" + other.slug}>
