@@ -1,9 +1,5 @@
 import Flavours from "@/components/Flavours";
-import {
-  NutritionSpotlight,
-  Highlights,
-  FindStore,
-} from "@/components/Sections";
+import { FlavourSpotlight, Highlights, FindStore } from "@/components/Sections";
 export const metadata = {
   title: "Flavours",
   description:
@@ -14,7 +10,7 @@ export default function Page() {
   return (
     <>
       <Flavours full />
-      <NutritionSpotlight />
+      <FlavourSpotlight />
       <Highlights />
       <FindStore />
     </>

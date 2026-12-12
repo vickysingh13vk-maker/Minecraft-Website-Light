@@ -44,40 +44,43 @@ export function Hero() {
     </>
   );
 }
-export function NutritionSpotlight() {
+export function FlavourSpotlight() {
   return (
-    <>
-      <div className="band">
-        <section className="split" id="nutrition">
-          <img
-            loading="lazy"
-            src="/Images/partnership-banner.jpg"
-            alt="Chorus Fruit with a splash of water and fruit"
-          />
-          <div>
-            <span className="intro">Inside the blue can</span>
-            <h2>What does Chorus Fruit taste like?</h2>
-            <p>
-              In Minecraft, a bite of Chorus Fruit can teleport you. In the blue
-              can, you’ll taste apple, grape and watermelon. No teleporting
-              required.
-            </p>
-            <ul>
-              <li>30% apple juice</li>
-              <li>2.8 g sugars per 100 ml</li>
-              <li>13 kcal per 100 ml</li>
-              <li>Natural flavours</li>
-            </ul>
-            <Link
-              className="btn"
-              href={"/products/" + products[0].slug + "#nutrition"}
+    <div className="band">
+      <section id="nutrition" className="flavour-spotlight">
+        <h2>Inside both cans</h2>
+        <img
+          className="flavour-banner"
+          src="/Images/minecraft-drinks-both-flavours.webp"
+          alt="Blue Chorus Fruit Golden Apple Melon and yellow Tropical cans on matching pixel platforms"
+          width={1440}
+          height={720}
+          loading="lazy"
+        />
+        <div className="flavour-notes">
+          {products.map((product) => (
+            <div
+              key={product.slug}
+              className={product.nutrition ? "blue-note" : "tropical-note"}
             >
-              See nutrition facts →
-            </Link>
-          </div>
-        </section>
-      </div>
-    </>
+              <h3>{product.name}</h3>
+              <p>{product.body}</p>
+              {product.nutrition && <p>2.8 g sugars and 13 kcal per 100 ml.</p>}
+              <Link
+                className="btn secondary"
+                href={`/products/${product.slug}#nutrition`}
+              >
+                {product.nutrition ? "Nutrition facts" : "What’s inside?"} →
+              </Link>
+            </div>
+          ))}
+        </div>
+        <p className="note">
+          Both 330 ml drinks have no added sugar and contain naturally occurring
+          sugars.
+        </p>
+      </section>
+    </div>
   );
 }
 export function Story({ full = false }) {

@@ -1,7 +1,7 @@
 import {
   Story,
   Highlights,
-  NutritionSpotlight,
+  FlavourSpotlight,
   FindStore,
 } from "@/components/Sections";
 import Partnership from "@/components/Partnership";
@@ -15,7 +15,7 @@ export default function Page() {
     <>
       <Story full />
       <Highlights />
-      <NutritionSpotlight />
+      <FlavourSpotlight />
       <Partnership />
       <FindStore />
     </>
