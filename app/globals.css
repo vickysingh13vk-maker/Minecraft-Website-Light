@@ -623,7 +623,7 @@ header {
 }
 .photos img {
   width: 100%;
-  aspect-ratio: 4/5;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   transition: 0.25s;
 }
@@ -760,7 +760,7 @@ footer .brand {
   grid-template-columns: 1fr 1fr;
 }
 .full-gallery .photos img {
-  aspect-ratio: 1.33;
+  aspect-ratio: 1 / 1;
 }
 @media (max-width: 1060px) {
   .brand span {
