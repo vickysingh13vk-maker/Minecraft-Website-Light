@@ -128,17 +128,11 @@ export function Story({ full = false }) {
               Find your flavour <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <div className="story-art">
-            <img
-              loading="lazy"
-              src="/Images/New%20folder/Bild2.png"
-              alt="Minecraft explorers and a wolf setting out across a block landscape"
-            />
-            <div className="story-art-caption">
-              <span className="story-pixel" aria-hidden="true">✦</span>
-              <span><b>Two flavours.</b><br />A world of ways to enjoy.</span>
-            </div>
-          </div>
+          <img
+            loading="lazy"
+            src="/Images/New%20folder/Bild2.png"
+            alt="Minecraft explorers and a wolf setting out across a block landscape"
+          />
         </section>
       </div>
     </>
