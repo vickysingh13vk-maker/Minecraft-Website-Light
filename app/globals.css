@@ -574,9 +574,11 @@ header {
   display: block;
 }
 #story {
-  max-width: 1320px;
+  width: 100%;
+  max-width: none;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   padding-top: clamp(64px, 8vw, 112px);
+  padding-left: max(5vw, calc((100vw - 1320px) / 2 + 66px));
   padding-right: 0;
   padding-bottom: 0;
   gap: clamp(34px, 5vw, 76px);
@@ -601,9 +603,9 @@ header {
 #story img {
   align-self: end;
   justify-self: end;
-  width: min(100%, 520px);
-  max-width: 520px;
-  margin-right: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   display: block;
 }
 #story .story-footnote {
