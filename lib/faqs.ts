@@ -3,7 +3,7 @@ export const faqs = [
   {
     q: "Where can I buy Minecraft Drinks?",
     a: "Find both flavours on Urban Shelf. You’ll need an approved trade account to order.",
-    link: { href: minecraftShopUrl, label: "Shop Urban Shelf" },
+    link: { href: minecraftShopUrl, label: "Buy Now" },
   },
   {
     q: "Which can is which?",

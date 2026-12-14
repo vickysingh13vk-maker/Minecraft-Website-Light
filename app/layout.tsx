@@ -34,7 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="shop-footer-links" role="group" aria-label="Footer links">
               {[
                 ...links,
-                [minecraftShopUrl, "Shop Urban Shelf"],
+                [minecraftShopUrl, "Buy Now"],
                 ["/trademarks", "Trademarks"],
               ].map(([href, title]) => (
                 <Link key={href} href={href}>{title}</Link>

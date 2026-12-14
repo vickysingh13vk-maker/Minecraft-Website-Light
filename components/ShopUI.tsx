@@ -30,7 +30,7 @@ export function StoreCTA() {
           <p>Choose your flavour on Urban Shelf. Ordering is through an approved trade account.</p>
         </div>
         <Link className="btn secondary" href={minecraftShopUrl}>
-          <ShoppingBag size={18} aria-hidden="true" /> Shop Urban Shelf
+          <ShoppingBag size={18} aria-hidden="true" /> Buy Now
         </Link>
       </div>
     </div>

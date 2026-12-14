@@ -4,4 +4,5 @@ export const links = [
   ["/gallery", "Gallery"],
   ["/faq", "FAQs"],
   ["/contact", "Contact"],
+  ["/stores", "Find a store"],
 ];

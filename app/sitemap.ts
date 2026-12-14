@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       (p) =>
         [`/products/${p.slug}`, "monthly", 0.8] as [string, "monthly", number],
     ),
+    ["/stores", "weekly", 0.7],
     ["/about", "monthly", 0.6],
     ["/gallery", "monthly", 0.5],
     ["/faq", "monthly", 0.6],

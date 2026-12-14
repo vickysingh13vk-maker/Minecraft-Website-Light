@@ -54,7 +54,7 @@ export default function Nav() {
         ))}
       </nav>
       <Link className="btn shop-header-store" href={minecraftShopUrl}>
-        <ShoppingBag size={18} aria-hidden="true" /> Buy online
+        <ShoppingBag size={18} aria-hidden="true" /> Buy Now
       </Link>
     </header>
   );

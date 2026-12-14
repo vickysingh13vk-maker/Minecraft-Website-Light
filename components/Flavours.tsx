@@ -34,7 +34,7 @@ export default function Flavours({ full = false }) {
                   >
                     Taste &amp; nutrition <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                  <a className="shop-link" href={minecraftShopUrl} aria-label={`Shop ${product.name} on Urban Shelf`}>Buy online <ArrowRight size={16} aria-hidden="true" /></a>
+                  <a className="shop-link" href={minecraftShopUrl} aria-label={`Buy Now: ${product.name} on Urban Shelf`}>Buy Now <ArrowRight size={16} aria-hidden="true" /></a>
                 </div>
               </li>
             ))}

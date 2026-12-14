@@ -54,7 +54,7 @@ export default function Page(props: Props) {
                 <li>16+ only</li>
               </ul>
               <div className="shop-actions">
-                <Link className="btn" href={minecraftShopUrl}><ShoppingBag size={18} aria-hidden="true" /> Buy online</Link>
+                <Link className="btn" href={minecraftShopUrl}><ShoppingBag size={18} aria-hidden="true" /> Buy Now</Link>
                 <a href="#nutrition" className="shop-link">View nutrition</a>
               </div>
             </div>

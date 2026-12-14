@@ -18,7 +18,7 @@ export function Hero() {
             <div className="actions">
               <Link className="btn" href={minecraftShopUrl}>
                 <ShoppingBag size={20} />
-                Buy online
+                Buy Now
               </Link>
               <a href="#flavours" className="btn secondary">
                 Pick a flavour ↓

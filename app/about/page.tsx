@@ -40,7 +40,7 @@ export default function Page() {
               Meet the flavours <ArrowDown size={17} aria-hidden="true" />
             </a>
             <Link className="btn secondary" href={minecraftShopUrl}>
-              <ShoppingBag size={17} aria-hidden="true" /> Shop Urban Shelf
+              <ShoppingBag size={17} aria-hidden="true" /> Buy Now
             </Link>
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function Page() {
             <p>Choose either flavour on Urban Shelf. Ordering requires an approved trade account.</p>
           </div>
           <Link className="btn secondary" href={minecraftShopUrl}>
-            <ShoppingBag size={18} aria-hidden="true" /> Shop Urban Shelf
+            <ShoppingBag size={18} aria-hidden="true" /> Buy Now
           </Link>
         </div>
         <div className={`${styles.inner} ${styles.helpLinks}`}>

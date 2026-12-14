@@ -78,7 +78,7 @@ export default function Contact() {
           <div>
             <h2 className="shop-title">Looking to order?</h2>
             <p>Browse both flavours on Urban Shelf.</p>
-            <Link className="shop-link" href={minecraftShopUrl}>Shop Urban Shelf</Link>
+            <Link className="shop-link" href={minecraftShopUrl}>Buy Now</Link>
           </div>
           <div>
             <h2 className="shop-title">Common questions</h2>
