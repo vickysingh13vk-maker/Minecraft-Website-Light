@@ -619,6 +619,262 @@ header {
 #story .aligned {
   padding: 0;
 }
+.about-hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.about-hero-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 76px);
+  padding: clamp(56px, 7vw, 92px) 0 0
+    max(5vw, calc((100vw - 1320px) / 2 + 66px));
+}
+.about-hero-copy {
+  max-width: 660px;
+  padding: 0 0 clamp(38px, 5vw, 68px);
+}
+.about-hero .intro {
+  color: #365b20;
+}
+.about-hero h1 {
+  max-width: 700px;
+  margin: 0 0 28px;
+  font: clamp(54px, 6.5vw, 96px)/0.86 Pixel;
+  text-wrap: balance;
+}
+.about-hero-copy p {
+  max-width: 620px;
+  line-height: 1.65;
+}
+.about-hero-copy .about-hero-lead {
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.about-hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  font: 20px Pixel;
+  text-transform: uppercase;
+}
+.about-hero-facts i {
+  width: 7px;
+  height: 7px;
+  background: #365b20;
+  transform: rotate(45deg);
+}
+.about-hero-note {
+  display: block;
+  margin-top: 6px;
+  color: #394034;
+  font-size: 12px;
+}
+.about-hero-art {
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: end;
+  justify-content: end;
+}
+.about-hero-art img {
+  width: 100%;
+  height: auto;
+  max-height: 670px;
+  object-fit: contain;
+  object-position: bottom right;
+}
+.about-flavours,
+.about-moments,
+.about-origin {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.about-flavours {
+  padding: clamp(60px, 8vw, 104px) 5%;
+  background: #fffbed;
+}
+.about-section-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.about-section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
+  align-items: end;
+  gap: clamp(28px, 6vw, 90px);
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.about-section-heading .intro {
+  margin-bottom: 12px;
+}
+.about-section-heading h2 {
+  max-width: 760px;
+  margin: 0;
+  font: clamp(44px, 5.4vw, 76px)/0.92 Pixel;
+  text-align: left;
+  text-wrap: balance;
+}
+.about-section-heading > p {
+  max-width: 480px;
+  margin: 0 0 4px;
+  color: #444a3d;
+  line-height: 1.65;
+}
+.about-flavour-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.about-flavour-card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(190px, 0.85fr) minmax(0, 1.15fr);
+  border: 3px solid #141914;
+  background: #fff;
+  box-shadow: 5px 5px 0 #141914;
+}
+.about-flavour-image {
+  position: relative;
+  min-height: 290px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.about-flavour-blue .about-flavour-image {
+  background: #b9eaff;
+}
+.about-flavour-yellow .about-flavour-image {
+  background: #ffe492;
+}
+.about-flavour-image img {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  margin: 0;
+  align-self: stretch;
+  object-fit: contain;
+  transform: none;
+  filter: none;
+  transition: transform 180ms ease-out;
+}
+.about-flavour-card:hover .about-flavour-image img {
+  transform: translateY(-4px) scale(1.035);
+}
+.about-flavour-image span {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 7px 10px;
+  border: 2px solid #141914;
+  background: #fffbed;
+  font: 18px Pixel;
+  text-transform: uppercase;
+}
+.about-flavour-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 2.5vw, 34px);
+}
+.about-flavour-copy h3 {
+  font: clamp(30px, 3vw, 42px)/0.98 Pixel;
+  text-transform: uppercase;
+}
+.about-flavour-copy p {
+  margin: 14px 0 22px;
+  color: #454a40;
+  line-height: 1.6;
+}
+.about-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font: 20px Pixel;
+  text-transform: uppercase;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px;
+}
+.about-flavour-disclaimer {
+  margin: 24px 0 0;
+  color: #53594d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.about-moments {
+  padding: clamp(60px, 8vw, 104px) 5%;
+  background: #141914;
+  color: #fffbed;
+}
+.about-moments .intro {
+  color: #baff5d;
+}
+.about-moments .about-section-heading > p {
+  color: #d4dbd0;
+}
+.about-moment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.about-moment-card {
+  min-width: 0;
+  border: 2px solid #51594d;
+  background: #1d241d;
+}
+.about-moment-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #273227;
+}
+.about-moment-image img {
+  transition: transform 250ms ease-out;
+}
+.about-moment-card:hover .about-moment-image img {
+  transform: scale(1.04);
+}
+.about-moment-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 9px;
+  border: 2px solid #141914;
+  background: #baff5d;
+  color: #141914;
+  font: 18px Pixel;
+}
+.about-moment-copy {
+  padding: 20px 22px 24px;
+}
+.about-moment-copy > span {
+  color: #baff5d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.about-moment-copy h3 {
+  margin-top: 8px;
+  font: clamp(26px, 2.8vw, 36px)/1 Pixel;
+  text-transform: uppercase;
+}
 .about-origin {
   background: #141914;
   color: #fffbed;
@@ -691,6 +947,57 @@ header {
   display: block;
   color: #394034;
   line-height: 1.55;
+}
+.about-store-cta {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(52px, 7vw, 88px) 5%;
+  overflow: hidden;
+  background: #baff5d;
+}
+.about-store-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 100px);
+}
+.about-store-copy .intro {
+  color: #365b20;
+}
+.about-store-copy h2 {
+  max-width: 760px;
+  margin: 0;
+  font: clamp(44px, 5.2vw, 76px)/0.92 Pixel;
+  text-align: left;
+  text-wrap: balance;
+}
+.about-store-copy > p {
+  max-width: 620px;
+  margin: 22px 0 24px;
+  line-height: 1.6;
+}
+.about-store-cans {
+  min-width: 0;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0px, 2vw, 26px);
+}
+.about-store-cans img {
+  width: min(46%, 210px);
+  height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 12px #16300c36);
+}
+.about-store-cans img:first-child {
+  transform: rotate(-7deg) translateY(5px);
+}
+.about-store-cans img:last-child {
+  transform: rotate(7deg) translateY(-5px);
 }
 .six {
   display: grid;
@@ -919,11 +1226,49 @@ footer .brand {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+  .about-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 52px 5vw 0;
+  }
+  .about-hero-copy {
+    max-width: 740px;
+    padding: 0 0 28px;
+  }
+  .about-hero-art {
+    width: min(100%, 620px);
+    margin-left: auto;
+  }
+  .about-hero-art img {
+    max-height: 430px;
+  }
+  .about-section-heading {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .about-flavour-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-flavour-card {
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  }
+  .about-moment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .about-origin-inner {
     grid-template-columns: 1fr;
   }
   .about-origin-card {
     max-width: 480px;
+  }
+  .about-store-inner {
+    grid-template-columns: 1fr;
+  }
+  .about-store-cans {
+    min-height: 240px;
+  }
+  .about-store-cans img {
+    height: 240px;
   }
   .split img {
     max-height: 410px;
@@ -960,6 +1305,42 @@ footer .brand {
   }
   #menu {
     font-size: 17px;
+  }
+  .about-hero-inner {
+    padding-top: 42px;
+  }
+  .about-hero h1 {
+    font-size: clamp(46px, 12vw, 66px);
+  }
+  .about-hero-facts {
+    gap: 8px;
+    font-size: 17px;
+  }
+  .about-hero-facts i {
+    width: 5px;
+    height: 5px;
+  }
+  .about-flavour-card {
+    grid-template-columns: 1fr;
+  }
+  .about-flavour-image {
+    min-height: 0;
+    aspect-ratio: 1.4 / 1;
+  }
+  .about-flavour-image img {
+    padding: 16px;
+  }
+  .about-moment-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-moment-image {
+    aspect-ratio: 1.3 / 1;
+  }
+  .about-store-cans {
+    min-height: 200px;
+  }
+  .about-store-cans img {
+    height: 200px;
   }
   .six {
     grid-template-columns: 1fr;
