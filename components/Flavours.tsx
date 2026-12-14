@@ -1,26 +1,47 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { products } from "@/lib/products";
+import { ShopIntro } from "@/components/ShopUI";
+
 export default function Flavours({ full = false }) {
-  const Heading = full ? "h1" : "h2";
   return (
-    <section>
-      <Heading className="title">Pick your flavour</Heading>
-      <div className="pair">
-        {products.map((p) => (
-          <article key={p.slug}>
-            <img src={p.src} alt={p.alt} />
-            <h3>{p.name}</h3>
-            <p>{p.body}</p>
-            <Link className="btn secondary" href={"/products/" + p.slug}>
-              {p.nutrition ? "Taste & nutrition" : "Explore Tropical"} →
-            </Link>
-          </article>
-        ))}
-      </div>
-      <p className="note">
-        Both 330 ml fruit juice drinks have no added sugar. They contain
-        naturally occurring sugars.
-      </p>
-    </section>
+    <>
+      {full && (
+        <ShopIntro
+          title="Pick your flavour"
+          description="Apple, grape and watermelon in the blue can. A bright tropical taste in the yellow. Explore each drink to see its taste and nutrition details."
+        />
+      )}
+      <section id="flavours" className="shop-section" aria-label="Minecraft Drinks flavours">
+        <div className="shop-wrap">
+          {!full && <h2 className="shop-title shop-section-title">Pick your flavour</h2>}
+          <ul className="shop-flavour-grid">
+            {products.map((product) => (
+              <li key={product.slug} className="shop-flavour" style={{ backgroundImage: product.bg }}>
+                <div className="shop-can-display">
+                  <span className="shop-can-label">{product.tag}</span>
+                  <Image src={product.src} alt={product.alt} width={634} height={1600} sizes="112px" />
+                </div>
+                <div className="shop-flavour-copy">
+                  <h3>{product.name}</h3>
+                  <p>{product.body}</p>
+                  <Link
+                    className="btn secondary"
+                    href={`/products/${product.slug}`}
+                    aria-label={`Taste and nutrition for ${product.name}`}
+                  >
+                    Taste &amp; nutrition <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="shop-note">
+            <strong>Both flavours</strong> · 330 ml · No added sugar. Contains naturally occurring sugars.
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,48 +1,59 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { links } from "@/lib/navigation";
+
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+
   useEffect(() => setOpen(false), [pathname]);
+
   return (
     <header
-      onKeyDown={(e) => {
-        if (e.key === "Escape") setOpen(false);
+      className="shop-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          menu.current?.focus();
+        }
       }}
-      onClick={(e) => {
-        if ((e.target as HTMLElement).closest("a")) setOpen(false);
+      onClick={(event) => {
+        if ((event.target as Element).closest("a")) setOpen(false);
       }}
     >
-      <Link className="brand" href="/">
-        <img src="/Images/LOGO.png" alt="Minecraft" />
+      <Link className="brand" href="/" aria-label="Minecraft Drinks home">
+        <img src="/Images/LOGO.png" alt="" />
         <span>Drinks</span>
-      </Link>
-      <nav id="nav" className={open ? "open" : ""}>
-        {links.map(([url, name]) => (
-          <Link
-            key={url}
-            href={url}
-            aria-current={pathname === url ? "page" : undefined}
-          >
-            {name}
-          </Link>
-        ))}
-      </nav>
-      <Link className="btn" href="/stores">
-        <MapPin size={18} /> Find a store
       </Link>
       <button
         id="menu"
+        ref={menu}
+        type="button"
         aria-controls="nav"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
         {open ? "Close" : "Menu"}
       </button>
+      <nav id="nav" aria-label="Main navigation" className={open ? "open" : ""}>
+        {links.map(([url, name]) => (
+          <Link
+            key={url}
+            href={url}
+            aria-current={pathname === url ? "page" : pathname.startsWith(url + "/") ? "location" : undefined}
+          >
+            {name}
+          </Link>
+        ))}
+      </nav>
+      <Link className="btn shop-header-store" href="/stores" aria-current={pathname === "/stores" ? "page" : undefined}>
+        <MapPin size={18} aria-hidden="true" /> Find a store
+      </Link>
     </header>
   );
 }

@@ -1,120 +1,90 @@
 "use client";
+
 import { useState } from "react";
 import Link from "next/link";
+import { Mail } from "lucide-react";
+
+const email = "team@urbanpouch.co.uk";
 const topics = [
-  [
-    "Local shops",
-    "Looking for a particular flavour?",
-    "Check with your local shop before travelling. The store finder doesn’t show live stock.",
-  ],
-  [
-    "Ingredients",
-    "What’s in your can?",
-    "Check the label for ingredients and allergens. Tell us the flavour if you need help reading the label.",
-  ],
-  [
-    "Can issues",
-    "Something wrong with your drink?",
-    "Keep the can. Include the batch code, best-before date, shop and purchase date in your message. You can attach a photo in your email app.",
-  ],
-  [
-    "Feedback",
-    "Which flavour would you like next?",
-    "Tell us which can you tried, what you liked and what you’d like to taste next.",
-  ],
-  [
-    "Something else",
-    "Have another question?",
-    "Tell us how we can help below.",
-  ],
+  { name: "Ingredients and allergens", advice: "Tell us which flavour you’re asking about and what you’d like to know about the label.", placeholder: "Which flavour and ingredient are you asking about?" },
+  { name: "Finding a local shop", advice: "Include your town or postcode and the flavour you’re looking for. The store finder shows stockists, and shops can confirm availability.", placeholder: "Which flavour and town or postcode?" },
+  { name: "A problem with a can", advice: "Keep the can. Include the batch code, best-before date, shop and purchase date. You can attach a photo in your email app.", placeholder: "What happened? Include the flavour and batch details if you have them." },
+  { name: "Feedback", advice: "Tell us which drink you tried and what you thought of it.", placeholder: "What would you like us to know?" },
+  { name: "Something else", advice: "Tell us how we can help.", placeholder: "How can we help?" },
 ];
-export default function Contact({ full = false }) {
-  const [topic, setTopic] = useState(0);
-  const Heading = full ? "h1" : "h2";
+
+export default function Contact() {
+  const [topicIndex, setTopicIndex] = useState(0);
+  const topic = topics[topicIndex];
+
   return (
-    <>
-      <div className="sky">
-        <section id="support" className="aligned">
-          <span className="intro">Urban Pouch support</span>
-          <Heading className="title">How can we help?</Heading>
-          <div className="tabs">
-            {topics.slice(0, 4).map(([title], i) => (
-              <button
-                key={title}
-                aria-pressed={topic === i}
-                onClick={() => setTopic(i)}
-              >
-                {title}
-              </button>
-            ))}
-          </div>
-          <div className="help" aria-live="polite">
-            <h3>{topics[topic][1]}</h3>
-            <p>
-              {topics[topic][2]}{" "}
-              {topic === 0 && <Link href="/stores">Find a store →</Link>}
-            </p>
-          </div>
-        </section>
-      </div>
-      <div className="band">
-        <section className="split" id="page-contact">
+    <section className="shop-section" aria-labelledby="contact-form-title">
+      <div className="shop-wrap shop-contact-grid">
+        <form
+          className="shop-contact-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const fields = new FormData(event.currentTarget);
+            const name = String(fields.get("person") ?? "").trim();
+            const body = String(fields.get("body") ?? "").trim();
+            if (!body) {
+              const message = event.currentTarget.elements.namedItem("body") as HTMLTextAreaElement;
+              message.setCustomValidity("Enter a message before opening your email draft.");
+              message.reportValidity();
+              return;
+            }
+            const subject = encodeURIComponent(`Minecraft Drinks – ${topic.name}`);
+            const draft = encodeURIComponent(name ? `${body}\n\n${name}` : body);
+            window.location.href = `mailto:${email}?subject=${subject}&body=${draft}`;
+          }}
+        >
+          <h2 className="shop-title" id="contact-form-title">Write to Urban Pouch</h2>
+          <label htmlFor="contact-topic">What’s it about?</label>
+          <select id="contact-topic" value={topicIndex} onChange={(event) => setTopicIndex(Number(event.target.value))}>
+            {topics.map(({ name }, index) => <option value={index} key={name}>{name}</option>)}
+          </select>
+          <p className="shop-field-help" id="topic-advice" aria-live="polite">{topic.advice}</p>
+
+          <label htmlFor="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="body"
+            aria-describedby="topic-advice"
+            rows={5}
+            required
+            maxLength={900}
+            placeholder={topic.placeholder}
+            onInput={(event) => event.currentTarget.setCustomValidity("")}
+          />
+
+          <label htmlFor="contact-name">Your name <span>(optional)</span></label>
+          <input id="contact-name" name="person" autoComplete="name" maxLength={65} />
+
+          <button type="submit" aria-describedby="contact-draft-note">
+            <Mail size={18} aria-hidden="true" /> Open email draft
+          </button>
+          <p className="shop-field-help" id="contact-draft-note">
+            Your email app opens with your message. Review it there and press Send.
+          </p>
+        </form>
+
+        <aside className="shop-contact-aside">
           <div>
-            <span className="intro">Get in touch</span>
-            <h2>Ask about your drink</h2>
-            <p>
-              Have a question about a flavour or a can you bought? Tell the
-              Urban Pouch team what you’d like to know.
-            </p>
-            <a href="mailto:team@urbanpouch.co.uk">team@urbanpouch.co.uk</a>
+            <h2 className="shop-title">Email us directly</h2>
+            <a className="shop-link" href={`mailto:${email}`}>{email}</a>
           </div>
-          <form
-            id="message"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const f = new FormData(e.currentTarget);
-              location.href =
-                "mailto:team@urbanpouch.co.uk?subject=" +
-                encodeURIComponent("Minecraft Drinks – " + topics[topic][0]) +
-                "&body=" +
-                encodeURIComponent(f.get("body") + "\n\n" + f.get("person"));
-            }}
-          >
-            <label>
-              Your name (optional)
-              <input name="person" autoComplete="given-name" maxLength={65} />
-            </label>
-            <label>
-              What’s it about?
-              <select
-                value={topic}
-                onChange={(e) => setTopic(Number(e.target.value))}
-              >
-                {topics.map(([name], i) => (
-                  <option key={name} value={i}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Message
-              <textarea
-                name="body"
-                rows={4}
-                required
-                maxLength={900}
-                placeholder="Which flavour are you asking about?"
-              />
-            </label>
-            <small>
-              This opens a draft in your email app. Review it there and press
-              Send.
-            </small>
-            <button>Open email draft →</button>
-          </form>
-        </section>
+          <div>
+            <h2 className="shop-title">Looking for a shop?</h2>
+            <p>Search by town or postcode in the store finder.</p>
+            <Link className="shop-link" href="/stores">Find a store</Link>
+          </div>
+          <div>
+            <h2 className="shop-title">Common questions</h2>
+            <p>Find quick answers about flavours, labels and age restrictions.</p>
+            <Link className="shop-link" href="/faq">Read the FAQs</Link>
+          </div>
+        </aside>
       </div>
-    </>
+    </section>
   );
 }

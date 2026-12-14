@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MapPin, Navigation, Search } from "lucide-react";
+import { MapPin, Navigation, Search, X } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import { stores, directionsUrl, type Store } from "@/lib/stores";
@@ -44,7 +44,9 @@ async function createGoogleAdapter(el: HTMLElement, onSelect: (id: number) => vo
 
   return {
     setStores(list, query) {
+      info.close();
       clusterer?.clearMarkers();
+      clusterer?.setMap(null);
       byId.clear();
       const icon = {
         url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(pinSvg(false)),
@@ -96,22 +98,34 @@ async function createGoogleAdapter(el: HTMLElement, onSelect: (id: number) => vo
     },
     destroy() {
       clusterer?.clearMarkers();
+      clusterer?.setMap(null);
       info.close();
     },
   };
 }
 
-async function createLeafletAdapter(el: HTMLElement, onSelect: (id: number) => void): Promise<Adapter> {
+async function createLeafletAdapter(
+  el: HTMLElement,
+  onSelect: (id: number) => void,
+  onTileAvailability: (available: boolean) => void,
+): Promise<Adapter> {
   const leaflet = (await import("leaflet")).default;
   (window as any).L = leaflet;
   await import("leaflet.markercluster");
-  const map = leaflet.map(el, { scrollWheelZoom: true }).setView([54.2, -3.2], 6);
-  leaflet
-    .tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    })
-    .addTo(map);
+  const map = leaflet.map(el, { scrollWheelZoom: false }).setView([54.2, -3.2], 6);
+  let tileErrors = 0;
+  let loadedTiles = 0;
+  const tiles = leaflet.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  });
+  tiles.on("loading", () => { tileErrors = 0; loadedTiles = 0; });
+  tiles.on("tileerror", () => { tileErrors += 1; });
+  tiles.on("tileload", () => { loadedTiles += 1; });
+  tiles.on("load", () => {
+    if (tileErrors || loadedTiles) onTileAvailability(loadedTiles > 0);
+  });
+  tiles.addTo(map);
   const byId = new globalThis.Map<number, any>();
   let cluster: any = null;
 
@@ -155,43 +169,64 @@ async function createLeafletAdapter(el: HTMLElement, onSelect: (id: number) => v
   };
 }
 
+const normalise = (value: string) =>
+  value.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+
+const searchableStores = stores.map((store) => ({
+  store,
+  text: normalise([store.name, store.area, store.city, store.postcode].join(" ")),
+  postcode: normalise(store.postcode).replace(/\s/g, ""),
+}));
+
 export default function StoreLocator() {
   const mapEl = useRef<HTMLDivElement>(null);
+  const mapPanel = useRef<HTMLDivElement>(null);
   const adapter = useRef<Adapter | null>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(false);
+  const [tilesUnavailable, setTilesUnavailable] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<number | null>(null);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase().replace(/\s+/g, "");
-    if (!q) return stores;
-    return stores.filter((s) =>
-      `${s.name}${s.area}${s.city}${s.postcode}`.toLowerCase().replace(/\s+/g, "").includes(q)
-    );
+    const words = normalise(query).split(" ").filter(Boolean);
+    if (!words.length) return stores;
+    const compact = words.join("");
+    return searchableStores
+      .filter(({ text, postcode }) => words.every((word) => text.includes(word)) || postcode.includes(compact))
+      .map(({ store }) => store);
   }, [query]);
 
   useEffect(() => {
     let cancelled = false;
-    let created: Adapter | null = null;
-    (async () => {
+    if (!mapEl.current) return;
+
+    // Defer initialisation so the first Strict Mode effect can clean up before
+    // an adapter touches the map element.
+    const timer = window.setTimeout(async () => {
       if (!mapEl.current) return;
       try {
-        const make = GOOGLE_KEY ? createGoogleAdapter : createLeafletAdapter;
-        created = await make(mapEl.current, setActive);
+        const map = GOOGLE_KEY
+          ? await createGoogleAdapter(mapEl.current, setActive)
+          : await createLeafletAdapter(mapEl.current, setActive, (available) => {
+              if (!cancelled) setTilesUnavailable(!available);
+            });
         if (cancelled) {
-          created.destroy();
+          map.destroy();
           return;
         }
-        adapter.current = created;
+        adapter.current = map;
         setReady(true);
       } catch {
         if (!cancelled) setError(true);
       }
-    })();
+    }, 0);
+
     return () => {
       cancelled = true;
-      created?.destroy();
+      window.clearTimeout(timer);
+      adapter.current?.destroy();
       adapter.current = null;
     };
   }, []);
@@ -200,80 +235,100 @@ export default function StoreLocator() {
     if (ready) adapter.current?.setStores(results, query);
   }, [results, ready, query]);
 
-  function focusStore(s: Store) {
-    setActive(s.id);
-    adapter.current?.focus(s);
+  function updateSearch(value: string) {
+    setQuery(value);
+    setActive(null);
+  }
+
+  function clearSearch() {
+    updateSearch("");
+    searchInput.current?.focus();
+  }
+
+  function focusStore(store: Store) {
+    setActive(store.id);
+    adapter.current?.focus(store);
+    if (window.matchMedia("(max-width: 880px)").matches) {
+      mapPanel.current?.focus({ preventScroll: true });
+      mapPanel.current?.scrollIntoView({ block: "center" });
+    }
   }
 
   return (
-    <div className="grid lg:grid-cols-[360px_1fr] gap-6">
-      <div className="flex flex-col">
-        <form
-          role="search"
-          onSubmit={(e) => e.preventDefault()}
-          className="flex"
-        >
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            type="search"
-            aria-label="Search by postcode, town or store"
-            placeholder="Type a postcode, town or store…"
-            className="flex-1 min-w-0 h-[52px] px-4 border border-line text-[15px] text-ink-900 placeholder:text-ink-300 focus:outline-none focus:border-primary"
-          />
-          <button type="submit" aria-label="Search" className="h-[52px] w-[52px] grid place-items-center bg-primary text-white hover:bg-primary-700 transition-colors">
-            <Search size={18} />
-          </button>
+    <div className="shop-locator">
+      <div className="shop-store-listing">
+        <form role="search" onSubmit={(event) => event.preventDefault()}>
+          <label htmlFor="store-search">Search stockists</label>
+          <div className="shop-store-field">
+            <Search size={20} aria-hidden="true" />
+            <input
+              ref={searchInput}
+              id="store-search"
+              value={query}
+              onChange={(event) => updateSearch(event.target.value)}
+              type="search"
+              placeholder="Town, postcode or shop name"
+            />
+            {query && (
+              <button type="button" onClick={clearSearch} aria-label="Clear search">
+                <X size={19} aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </form>
 
-        <div className="mt-3 text-[11px] uppercase tracking-[0.18em] font-semibold text-ink-400">
-          {results.length} {results.length === 1 ? "store" : "stores"}
-        </div>
-
-        <ul className="mt-2 border-t border-line overflow-y-auto max-h-[420px] lg:max-h-[520px]">
-          {results.length === 0 && (
-            <li className="py-8 text-sm text-ink-500">
-              No stores found for &ldquo;{query}&rdquo;. Try a town or the start of a postcode, like SA1 or UB6.
-            </li>
-          )}
-          {results.map((s) => (
-            <li key={s.id} className="border-b border-line flex items-stretch">
-              <button
-                onClick={() => focusStore(s)}
-                className={`flex-1 text-left flex gap-4 px-2 py-4 transition-colors ${active === s.id ? "bg-primary/5" : "hover:bg-bg-100"}`}
-              >
-                <MapPin size={22} className="shrink-0 text-primary mt-0.5" />
-                <span className="text-[14px] leading-snug text-ink-700">
-                  <strong className="block text-ink-900 text-[15px]">{s.name}</strong>
-                  {s.area && (
-                    <>
-                      {s.area}
-                      <br />
-                    </>
+        <p className="shop-store-count" role="status">
+          {results.length} {results.length === 1 ? "stockist" : "stockists"}
+        </p>
+        {results.length === 0 ? (
+          <div className="shop-store-empty">
+            <strong>No shops found for “{query}”</strong>
+            <p>Try a town or the first part of a postcode, such as SA1 or UB6.</p>
+            <button type="button" onClick={clearSearch}>Clear search</button>
+          </div>
+        ) : (
+          <ul className="shop-store-results" aria-label="Stockists">
+            {results.map((store) => (
+              <li key={store.id} data-active={active === store.id}>
+                <strong>{store.name}</strong>
+                <span>{[store.area, store.city, store.postcode].filter(Boolean).join(" · ")}</span>
+                <div className="shop-store-links">
+                  <a
+                    href={directionsUrl(store)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Directions to ${store.name} (opens in a new tab)`}
+                  >
+                    <Navigation size={15} aria-hidden="true" /> Directions
+                  </a>
+                  {ready && (
+                    <button
+                      type="button"
+                      onClick={() => focusStore(store)}
+                      aria-label={`Show ${store.name} on map`}
+                      aria-pressed={active === store.id}
+                    >
+                      <MapPin size={15} aria-hidden="true" /> Show on map
+                    </button>
                   )}
-                  {s.city} {s.postcode}
-                </span>
-              </button>
-              <a
-                href={directionsUrl(s)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Navigate to ${s.name}`}
-                className="shrink-0 self-center mr-2 inline-flex items-center gap-1.5 border border-primary px-3 py-2 text-[13px] font-bold text-primary hover:bg-primary hover:text-white transition-colors"
-              >
-                <Navigation size={14} /> Navigate
-              </a>
-            </li>
-          ))}
-        </ul>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      <div className="relative min-h-[360px] lg:min-h-[600px] border border-line">
-        <div ref={mapEl} className="absolute inset-0 z-0" role="region" aria-label="Map of stockists" />
-        {error && (
-          <div className="absolute inset-0 z-10 grid place-items-center bg-bg-100 p-6 text-center text-sm text-ink-500">
-            The map couldn&apos;t be loaded. Please check your connection and try again.
+      <div className="shop-map-panel" ref={mapPanel} tabIndex={-1} role="region" aria-label="Map of stockists">
+        <div ref={mapEl} className="shop-map" />
+        {!ready && (
+          <div className="shop-map-status" role="status">
+            {error ? "The map couldn’t load. You can still get directions from the list." : "Loading map…"}
           </div>
+        )}
+        {ready && tilesUnavailable && (
+          <p className="shop-map-tile-note" role="status">
+            The map background couldn’t load. Directions are still available from the list.
+          </p>
         )}
       </div>
     </div>

@@ -62,7 +62,7 @@ export const products: Product[] = [
     tag: "Yellow can",
     name: "Tropical",
     flavor: "Fruit juice drink",
-    body: "The same refreshing Minecraft soft drink, in a tropical-themed yellow can.",
+    body: "A bright tropical flavour, best served chilled.",
     long: "Radlberger Minecraft Tropical is a 330 ml soft drink. Its published nutrition values match the Chorus Fruit Golden Apple Melon flavour. Serve chilled.",
     highlights: [
       { k: "No Added", v: "Sugar*" },
