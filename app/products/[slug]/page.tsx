@@ -24,8 +24,8 @@ export function generateMetadata(props: Props) {
 }
 
 const productPhotos: Record<string, string[]> = {
-  "chorus-fruit-golden-apple-melon": ["meadow", "gaming-setup"],
-  tropical: ["tropical-picnic", "tropical-gamer"],
+  "chorus-fruit-golden-apple-melon": ["meadow", "gaming-setup", "beach-cooler", "expo-booth"],
+  tropical: ["tropical-picnic", "tropical-gamer", "tropical-pool", "tropical-beach"],
 };
 
 export default function Page(props: Props) {
@@ -107,7 +107,7 @@ export default function Page(props: Props) {
             <div className="shop-product-photos">
               {photos.map(({ src, alt }) => (
                 <div key={src}>
-                  <Image src={src} alt={alt} fill sizes="(max-width: 560px) 44vw, 380px" />
+                  <Image src={src} alt={alt} fill sizes="(max-width: 1150px) 22vw, 260px" />
                 </div>
               ))}
             </div>

@@ -237,8 +237,8 @@ a.shop-link {
 
 .shop-product-photos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 380px));
-  gap: clamp(12px, 2vw, 24px);
+  grid-template-columns: repeat(4, minmax(0, 260px));
+  gap: clamp(6px, 1.5vw, 20px);
 }
 
 .shop-product-photos > div {
@@ -622,7 +622,7 @@ a.shop-link {
 }
 
 @media (max-width: 640px) {
-  .shop-gallery-grid, .shop-product-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shop-gallery-tools { flex-wrap: wrap; row-gap: 8px; }
   .shop-flavour-grid { grid-template-columns: minmax(0, 1fr); }
   .shop-flavour { grid-template-columns: minmax(100px, 0.62fr) minmax(0, 1fr); grid-template-rows: auto; }
