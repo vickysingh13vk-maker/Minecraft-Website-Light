@@ -577,6 +577,7 @@ header {
   max-width: 1320px;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   padding-top: clamp(64px, 8vw, 112px);
+  padding-right: 0;
   padding-bottom: 0;
   gap: clamp(34px, 5vw, 76px);
 }
@@ -602,7 +603,7 @@ header {
   justify-self: end;
   width: min(100%, 520px);
   max-width: 520px;
-  margin-right: calc(-1 * min(5vw, 66px));
+  margin-right: 0;
   display: block;
 }
 #story .story-footnote {
