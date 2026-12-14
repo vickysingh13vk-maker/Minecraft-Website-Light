@@ -45,6 +45,15 @@ export default function Page(props: Props) {
             <ArrowLeft size={16} aria-hidden="true" /> All flavours
           </Link>
           <div className="shop-product-grid">
+            <Image
+              className="shop-product-can"
+              src={product.src}
+              alt={product.alt}
+              width={634}
+              height={1600}
+              priority
+              sizes="(max-width: 480px) 132px, 200px"
+            />
             <div className="shop-product-copy">
               <span className="shop-can-label">{product.tag}</span>
               <h1 className="shop-title">{product.name}</h1>
@@ -59,15 +68,6 @@ export default function Page(props: Props) {
                 <a href="#nutrition" className="shop-link">View nutrition</a>
               </div>
             </div>
-            <Image
-              className="shop-product-can"
-              src={product.src}
-              alt={product.alt}
-              width={634}
-              height={1600}
-              priority
-              sizes="150px"
-            />
           </div>
         </div>
       </div>

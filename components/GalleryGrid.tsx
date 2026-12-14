@@ -68,7 +68,7 @@ export default function GalleryGrid({
                   dialog.current?.showModal();
                 }}
               >
-                <Image src={image.src} alt={image.alt} fill sizes={productPhotos ? "(max-width: 1150px) 22vw, 260px" : "(max-width: 640px) 45vw, (max-width: 1000px) 30vw, 280px"} />
+                <Image src={image.src} alt={image.alt} fill sizes={productPhotos ? "(max-width: 640px) 45vw, (max-width: 1320px) 22vw, 300px" : "(max-width: 640px) 45vw, (max-width: 1000px) 30vw, 280px"} />
                 <span className="shop-expand" aria-hidden="true"><Expand size={17} /></span>
               </button>
             </li>
