@@ -1,5 +1,6 @@
+import { minecraftShopUrl } from "@/lib/shop";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 
 export function ShopIntro({
   title,
@@ -25,11 +26,11 @@ export function StoreCTA() {
     <div className="shop-store-cta">
       <div className="shop-wrap shop-cta-inner">
         <div>
-          <h2 className="shop-title">Find Minecraft Drinks near you</h2>
-          <p>Search by town or postcode. Check with the shop for your chosen flavour.</p>
+          <h2 className="shop-title">Shop Minecraft Drinks online</h2>
+          <p>Choose your flavour on Urban Shelf. Ordering is through an approved trade account.</p>
         </div>
-        <Link className="btn secondary" href="/stores">
-          <MapPin size={18} aria-hidden="true" /> Find a store
+        <Link className="btn secondary" href={minecraftShopUrl}>
+          <ShoppingBag size={18} aria-hidden="true" /> Shop Urban Shelf
         </Link>
       </div>
     </div>

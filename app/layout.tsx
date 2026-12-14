@@ -1,3 +1,4 @@
+import { minecraftShopUrl } from "@/lib/shop";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./shop.css";
@@ -7,11 +8,11 @@ import { links } from "@/lib/navigation";
 export const metadata: Metadata = {
   metadataBase: new URL("https://urbanpouch.co.uk"),
   title: {
-    default: "Minecraft Drinks UK | Flavours & where to buy",
+    default: "Minecraft Drinks UK | Flavours & shop online",
     template: "%s | Minecraft Drinks UK",
   },
   description:
-    "Explore two Minecraft fruit juice drinks, check nutrition and find shops near you in the UK.",
+    "Explore two Minecraft fruit juice drinks, check nutrition and shop on Urban Shelf.",
   openGraph: {
     images: ["/og-image.jpg"],
     locale: "en_GB",
@@ -33,7 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="shop-footer-links" role="group" aria-label="Footer links">
               {[
                 ...links,
-                ["/stores", "Find a store"],
+                [minecraftShopUrl, "Shop Urban Shelf"],
                 ["/trademarks", "Trademarks"],
               ].map(([href, title]) => (
                 <Link key={href} href={href}>{title}</Link>

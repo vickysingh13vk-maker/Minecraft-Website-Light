@@ -1,7 +1,8 @@
+import { minecraftShopUrl } from "@/lib/shop";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, MapPin } from "lucide-react";
+import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { products } from "@/lib/products";
 import { gallery } from "@/lib/gallery";
 import { ShopLink } from "@/components/ShopUI";
@@ -53,7 +54,7 @@ export default function Page(props: Props) {
                 <li>16+ only</li>
               </ul>
               <div className="shop-actions">
-                <Link className="btn" href="/stores"><MapPin size={18} aria-hidden="true" /> Find a store</Link>
+                <Link className="btn" href={minecraftShopUrl}><ShoppingBag size={18} aria-hidden="true" /> Buy online</Link>
                 <a href="#nutrition" className="shop-link">View nutrition</a>
               </div>
             </div>

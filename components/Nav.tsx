@@ -1,9 +1,11 @@
 "use client";
 
+import { minecraftShopUrl } from "@/lib/shop";
+
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { links } from "@/lib/navigation";
 
 export default function Nav() {
@@ -51,8 +53,8 @@ export default function Nav() {
           </Link>
         ))}
       </nav>
-      <Link className="btn shop-header-store" href="/stores" aria-current={pathname === "/stores" ? "page" : undefined}>
-        <MapPin size={18} aria-hidden="true" /> Find a store
+      <Link className="btn shop-header-store" href={minecraftShopUrl}>
+        <ShoppingBag size={18} aria-hidden="true" /> Buy online
       </Link>
     </header>
   );

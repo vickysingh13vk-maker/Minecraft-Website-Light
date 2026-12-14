@@ -1,5 +1,7 @@
 "use client";
 
+import { minecraftShopUrl } from "@/lib/shop";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Mail } from "lucide-react";
@@ -7,7 +9,7 @@ import { Mail } from "lucide-react";
 const email = "team@urbanpouch.co.uk";
 const topics = [
   { name: "Ingredients and allergens", advice: "Tell us which flavour you’re asking about and what you’d like to know about the label.", placeholder: "Which flavour and ingredient are you asking about?" },
-  { name: "Finding a local shop", advice: "Include your town or postcode and the flavour you’re looking for. The store finder shows stockists, and shops can confirm availability.", placeholder: "Which flavour and town or postcode?" },
+  { name: "Ordering online", advice: "Both flavours are listed on Urban Shelf. Contact us if you need help with the drinks.", placeholder: "Which flavour are you looking for?" },
   { name: "A problem with a can", advice: "Keep the can. Include the batch code, best-before date, shop and purchase date. You can attach a photo in your email app.", placeholder: "What happened? Include the flavour and batch details if you have them." },
   { name: "Feedback", advice: "Tell us which drink you tried and what you thought of it.", placeholder: "What would you like us to know?" },
   { name: "Something else", advice: "Tell us how we can help.", placeholder: "How can we help?" },
@@ -74,9 +76,9 @@ export default function Contact() {
             <a className="shop-link" href={`mailto:${email}`}>{email}</a>
           </div>
           <div>
-            <h2 className="shop-title">Looking for a shop?</h2>
-            <p>Search by town or postcode in the store finder.</p>
-            <Link className="shop-link" href="/stores">Find a store</Link>
+            <h2 className="shop-title">Looking to order?</h2>
+            <p>Browse both flavours on Urban Shelf.</p>
+            <Link className="shop-link" href={minecraftShopUrl}>Shop Urban Shelf</Link>
           </div>
           <div>
             <h2 className="shop-title">Common questions</h2>

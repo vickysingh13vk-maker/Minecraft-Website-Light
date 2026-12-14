@@ -1,5 +1,6 @@
+import { minecraftShopUrl } from "@/lib/shop";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 export function Hero() {
   return (
     <>
@@ -15,9 +16,9 @@ export function Hero() {
               will you try first?
             </p>
             <div className="actions">
-              <Link className="btn" href="/stores">
-                <MapPin size={20} />
-                Find a store
+              <Link className="btn" href={minecraftShopUrl}>
+                <ShoppingBag size={20} />
+                Buy online
               </Link>
               <a href="#flavours" className="btn secondary">
                 Pick a flavour ↓

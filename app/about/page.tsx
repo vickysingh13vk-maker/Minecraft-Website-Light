@@ -1,6 +1,7 @@
+import { minecraftShopUrl } from "@/lib/shop";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, ShoppingBag } from "lucide-react";
 import { products } from "@/lib/products";
 import { gallery } from "@/lib/gallery";
 import styles from "./about.module.css";
@@ -38,8 +39,8 @@ export default function Page() {
             <a className="btn" href="#about-flavours">
               Meet the flavours <ArrowDown size={17} aria-hidden="true" />
             </a>
-            <Link className="btn secondary" href="/stores">
-              <MapPin size={17} aria-hidden="true" /> Find a store
+            <Link className="btn secondary" href={minecraftShopUrl}>
+              <ShoppingBag size={17} aria-hidden="true" /> Shop Urban Shelf
             </Link>
           </div>
         </div>
@@ -160,11 +161,11 @@ export default function Page() {
       <section id="about-stores" className={`${styles.band} ${styles.storeBand}`} aria-labelledby="about-store-title">
         <div className={`${styles.inner} ${styles.storeInner}`}>
           <div>
-            <h2 id="about-store-title">Find Minecraft Drinks near you</h2>
-            <p>Search by UK town or postcode. Check with the shop for your chosen flavour.</p>
+            <h2 id="about-store-title">Shop Minecraft Drinks online</h2>
+            <p>Choose either flavour on Urban Shelf. Ordering requires an approved trade account.</p>
           </div>
-          <Link className="btn secondary" href="/stores">
-            <MapPin size={18} aria-hidden="true" /> Find a store
+          <Link className="btn secondary" href={minecraftShopUrl}>
+            <ShoppingBag size={18} aria-hidden="true" /> Shop Urban Shelf
           </Link>
         </div>
         <div className={`${styles.inner} ${styles.helpLinks}`}>

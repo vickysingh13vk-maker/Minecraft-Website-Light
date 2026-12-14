@@ -1,8 +1,9 @@
+import { minecraftShopUrl } from "@/lib/shop";
 export const faqs = [
   {
     q: "Where can I buy Minecraft Drinks?",
-    a: "Search by UK town or postcode. Check with the shop for your chosen flavour before travelling.",
-    link: { href: "/stores", label: "Find a store" },
+    a: "Find both flavours on Urban Shelf. You’ll need an approved trade account to order.",
+    link: { href: minecraftShopUrl, label: "Shop Urban Shelf" },
   },
   {
     q: "Which can is which?",

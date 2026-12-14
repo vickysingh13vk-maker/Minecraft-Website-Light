@@ -10,7 +10,7 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <ShopIntro title="Contact us" description="Ask the Urban Pouch team about a flavour, a local stockist or a can you’ve bought." />
+      <ShopIntro title="Contact us" description="Ask the Urban Pouch team about a flavour, an online order or a can you’ve bought." />
       <Contact />
     </>
   );

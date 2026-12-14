@@ -6,7 +6,7 @@ import Questions from "@/components/Questions";
 import { StoreCTA } from "@/components/ShopUI";
 
 export const metadata = {
-  description: "Discover both flavours and find Minecraft Drinks near you.",
+  description: "Discover both flavours and shop Minecraft Drinks on Urban Shelf.",
   alternates: { canonical: "/" },
 };
 
