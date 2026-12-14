@@ -574,13 +574,80 @@ header {
   display: block;
 }
 #story {
-  padding-bottom: 0;
+  padding-top: clamp(64px, 8vw, 112px);
+  padding-bottom: clamp(64px, 8vw, 112px);
+  gap: clamp(34px, 5vw, 76px);
 }
-#story img {
-  align-self: end;
+#story .intro {
+  max-width: 540px;
+  color: #365b20;
+  font-size: clamp(18px, 2vw, 25px);
+  line-height: 1.05;
+}
+#story .title {
+  max-width: 650px;
+  font-size: clamp(46px, 5.1vw, 82px);
+  line-height: 0.9;
+  text-wrap: balance;
+}
+#story .story-lead {
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+#story .story-art {
+  position: relative;
+  align-self: center;
+  min-width: 0;
+  background: #bcecff;
+  border: 4px solid #151914;
+  box-shadow: 9px 10px 0 #151914;
+  overflow: hidden;
+}
+#story .story-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 62%, #10221b65 100%);
+}
+#story .story-art img {
+  width: 100%;
+  aspect-ratio: 1.1 / 1;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+#story .story-art-caption {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px solid #151914;
+  background: #fffbed;
+  box-shadow: 4px 4px 0 #151914;
+  font-size: 15px;
+  line-height: 1.25;
+}
+#story .story-pixel {
+  color: #3e771f;
+  font-size: 28px;
+}
+#story .story-footnote {
+  display: block;
+  margin-top: 12px;
+  color: #3c4435;
+}
+#story .story-cta {
+  margin-top: 18px;
 }
 #story .aligned {
-  padding-bottom: 48px;
+  padding: 0;
 }
 .six {
   display: grid;

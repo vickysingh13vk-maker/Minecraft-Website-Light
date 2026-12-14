@@ -95,19 +95,19 @@ export function Story({ full = false }) {
       <div className="sky">
         <section id="story" className="split">
           <div className="aligned">
-            <span className="intro">The Minecraft story</span>
+            <span className="intro">Made for your next little adventure</span>
             <Heading className="title">
-              From your inventory to your fridge
+              Your Minecraft world, now in the fridge
             </Heading>
-            <p>
-              Maybe your first build was a tiny dirt hut. Maybe you spent weeks
-              turning a hillside into a castle. Every Minecraft world starts
-              somewhere.
+            <p className="story-lead">
+              Remember the first shelter you built, the first cave you explored,
+              or the world you never wanted to log out of? Bring a little of
+              that adventure along when you step away from the screen.
             </p>
             <p>
-              Our blue can takes its name from three familiar finds in the game.
-              The yellow can takes a different route, with a tropical flavour
-              inspired by sunny days away from the screen.
+              Choose the blue can with Chorus Fruit, Golden Apple and Melon, or
+              go Tropical in yellow. Two fruit juice drinks, both made for
+              serving chilled and enjoying wherever your day takes you.
             </p>
             <div className="stats">
               <div>
@@ -123,15 +123,22 @@ export function Story({ full = false }) {
                 <b>16+</b>Age limit
               </div>
             </div>
-            <p>
-              <small>*Contains naturally occurring sugars.</small>
-            </p>
+            <small className="story-footnote">*Contains naturally occurring sugars.</small>
+            <Link className="btn story-cta" href="/products">
+              Find your flavour <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <img
-            loading="lazy"
-            src="/Images/New%20folder/Bild2.png"
-            alt="Two Minecraft explorers and a wolf looking across a block landscape"
-          />
+          <div className="story-art">
+            <img
+              loading="lazy"
+              src="/Images/New%20folder/Bild2.png"
+              alt="Minecraft explorers and a wolf setting out across a block landscape"
+            />
+            <div className="story-art-caption">
+              <span className="story-pixel" aria-hidden="true">✦</span>
+              <span><b>Two flavours.</b><br />A world of ways to enjoy.</span>
+            </div>
+          </div>
         </section>
       </div>
     </>
