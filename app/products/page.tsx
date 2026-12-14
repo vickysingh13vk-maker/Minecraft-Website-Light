@@ -1,16 +1,15 @@
 import Flavours from "@/components/Flavours";
-import { FlavourSpotlight, Highlights, FindStore } from "@/components/Sections";
+import { Highlights, FindStore } from "@/components/Sections";
 export const metadata = {
   title: "Flavours",
   description:
-    "Compare Tropical and Chorus Fruit Golden Apple Melon and explore what’s inside each can.",
+    "Compare the Tropical and Chorus Fruit Golden Apple Melon Minecraft Drinks flavours.",
   alternates: { canonical: "/products" },
 };
 export default function Page() {
   return (
     <>
       <Flavours full />
-      <FlavourSpotlight />
       <Highlights />
       <FindStore />
     </>

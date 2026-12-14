@@ -1,6 +1,5 @@
 import {
   Story,
-  FlavourSpotlight,
   FindStore,
 } from "@/components/Sections";
 import Image from "next/image";
@@ -64,7 +63,6 @@ export default function Page() {
   return (
     <>
       <Story full />
-      <FlavourSpotlight />
       <AboutUrbanShelf />
       <FindStore />
     </>

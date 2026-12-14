@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
-import { products } from "@/lib/products";
 export function Hero() {
   return (
     <>
@@ -42,50 +41,6 @@ export function Hero() {
         only
       </div>
     </>
-  );
-}
-export function FlavourSpotlight() {
-  return (
-    <div className="band">
-      <section id="nutrition" className="flavour-spotlight">
-        <h2>Inside both cans</h2>
-        <img
-          className="flavour-banner"
-          src="/Images/minecraft-drinks-both-flavours.webp"
-          alt="Blue Chorus Fruit Golden Apple Melon and yellow Tropical cans on matching pixel platforms"
-          width={1440}
-          height={720}
-          loading="lazy"
-        />
-        <div className="flavour-notes">
-          {products.map((product) => (
-            <div
-              key={product.slug}
-              className={
-                product.slug === "tropical" ? "tropical-note" : "blue-note"
-              }
-            >
-              <h3>{product.name}</h3>
-              <p>{product.body}</p>
-              <p>
-                57 kJ (13 kcal) · 3.1 g carbohydrate · 2.8 g sugars per 100 ml.
-                No added sugar.
-              </p>
-              <Link
-                className="btn secondary"
-                href={`/products/${product.slug}#nutrition`}
-              >
-                Nutrition facts →
-              </Link>
-            </div>
-          ))}
-        </div>
-        <p className="note">
-          Both 330 ml drinks have no added sugar and contain naturally occurring
-          sugars.
-        </p>
-      </section>
-    </div>
   );
 }
 export function Story({ full = false }) {

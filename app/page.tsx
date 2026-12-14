@@ -1,6 +1,5 @@
 import {
   Hero,
-  FlavourSpotlight,
   Story,
   Highlights,
   FindStore,
@@ -19,7 +18,6 @@ export default function Page() {
     <>
       <Hero />
       <Flavours />
-      <FlavourSpotlight />
       <Story />
       <Highlights />
       <GalleryGrid />
