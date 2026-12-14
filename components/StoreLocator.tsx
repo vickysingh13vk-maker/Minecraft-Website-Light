@@ -187,6 +187,7 @@ export default function StoreLocator() {
   const [error, setError] = useState(false);
   const [tilesUnavailable, setTilesUnavailable] = useState(false);
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(5);
   const [active, setActive] = useState<number | null>(null);
 
   const results = useMemo(() => {
@@ -237,6 +238,7 @@ export default function StoreLocator() {
 
   function updateSearch(value: string) {
     setQuery(value);
+    setVisibleCount(5);
     setActive(null);
   }
 
@@ -287,8 +289,9 @@ export default function StoreLocator() {
             <button type="button" onClick={clearSearch}>Clear search</button>
           </div>
         ) : (
+          <>
           <ul className="shop-store-results" aria-label="Stockists">
-            {results.map((store) => (
+            {results.slice(0, visibleCount).map((store) => (
               <li key={store.id} data-active={active === store.id}>
                 <strong>{store.name}</strong>
                 <span>{[store.area, store.city, store.postcode].filter(Boolean).join(" · ")}</span>
@@ -315,6 +318,12 @@ export default function StoreLocator() {
               </li>
             ))}
           </ul>
+          {visibleCount < results.length && (
+            <button className="shop-more-stores" type="button" onClick={() => setVisibleCount((count) => count + 5)}>
+              Show more stockists
+            </button>
+          )}
+          </>
         )}
       </div>
 

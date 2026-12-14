@@ -27,14 +27,14 @@ export default function Flavours({ full = false }) {
                 <div className="shop-flavour-copy">
                   <h3>{product.name}</h3>
                   <p>{product.body}</p>
-                  <Link
-                    className="btn secondary"
-                    href={`/products/${product.slug}`}
-                    aria-label={`Taste and nutrition for ${product.name}`}
-                  >
-                    Taste &amp; nutrition <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <a className="shop-link" href={minecraftShopUrl} aria-label={`Buy Now: ${product.name} on Urban Shelf`}>Buy Now <ArrowRight size={16} aria-hidden="true" /></a>
+                  <div className="shop-flavour-actions">
+                    <a className="btn" href={minecraftShopUrl} aria-label={`Buy Now: ${product.name} on Urban Shelf`}>
+                      Buy Now
+                    </a>
+                    <Link className="shop-link" href={`/products/${product.slug}`} aria-label={`Taste and nutrition for ${product.name}`}>
+                      Taste &amp; nutrition <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </li>
             ))}

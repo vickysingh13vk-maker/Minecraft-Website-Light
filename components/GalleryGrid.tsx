@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 import { useRef, useState } from "react";
-import { gallery, homeGallery } from "@/lib/gallery";
+import { gallery, homeGallery, type GalleryImage } from "@/lib/gallery";
 import { ShopLink } from "@/components/ShopUI";
 
 const filters = [
@@ -13,11 +13,19 @@ const filters = [
 ] as const;
 type Filter = typeof filters[number]["id"];
 
-export default function GalleryGrid({ full = false }) {
+export default function GalleryGrid({
+  full = false,
+  productPhotos,
+  title,
+}: {
+  full?: boolean;
+  productPhotos?: GalleryImage[];
+  title?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [index, setIndex] = useState<number | null>(null);
-  const images = (full ? gallery : homeGallery).filter(({ src }) => {
+  const images = (productPhotos ?? (full ? gallery : homeGallery)).filter(({ src }) => {
     if (filter === "all") return true;
     const tropical = src.startsWith("/Images/gallery/tropical-");
     return filter === "tropical" ? tropical : !tropical;
@@ -29,12 +37,12 @@ export default function GalleryGrid({ full = false }) {
   }
 
   return (
-    <section id="page-gallery" className={`shop-section ${full ? "" : "shop-dark"}`} aria-label="Photo gallery">
+    <section id={productPhotos ? "product-photos" : "page-gallery"} className={`shop-section ${full ? "" : "shop-dark"}`} aria-label="Photo gallery">
       <div className="shop-wrap">
         {!full && (
           <div className="shop-section-heading">
-            <h2 className="shop-title">From desk to day out</h2>
-            <ShopLink href="/gallery">View all photos</ShopLink>
+            <h2 className="shop-title">{title ?? "From desk to day out"}</h2>
+            <ShopLink href="/gallery">{productPhotos ? "View the gallery" : "View all photos"}</ShopLink>
           </div>
         )}
         {full && (
@@ -49,7 +57,7 @@ export default function GalleryGrid({ full = false }) {
             <span role="status">{images.length} photos</span>
           </div>
         )}
-        <ul className={`shop-gallery-grid ${full ? "shop-gallery-full" : ""}`}>
+        <ul className={`shop-gallery-grid ${productPhotos ? "shop-product-photos" : full ? "shop-gallery-full" : ""}`}>
           {images.map((image, position) => (
             <li key={image.src}>
               <button
@@ -60,7 +68,7 @@ export default function GalleryGrid({ full = false }) {
                   dialog.current?.showModal();
                 }}
               >
-                <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 45vw, (max-width: 1000px) 30vw, 280px" />
+                <Image src={image.src} alt={image.alt} fill sizes={productPhotos ? "(max-width: 1150px) 22vw, 260px" : "(max-width: 640px) 45vw, (max-width: 1000px) 30vw, 280px"} />
                 <span className="shop-expand" aria-hidden="true"><Expand size={17} /></span>
               </button>
             </li>

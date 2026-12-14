@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { products } from "@/lib/products";
 import { gallery } from "@/lib/gallery";
+import GalleryGrid from "@/components/GalleryGrid";
 import { ShopLink } from "@/components/ShopUI";
 
 type Props = { params: { slug: string } };
@@ -97,23 +98,10 @@ export default function Page(props: Props) {
       </section>
 
       {photos.length > 0 && (
-        <section className="shop-section shop-dark" aria-labelledby="product-photos">
-          <div className="shop-wrap">
-            <div className="shop-section-heading">
-              <h2 className="shop-title" id="product-photos">
-                {product.tag === "Blue can" ? "The blue can in the wild" : "Tropical in the wild"}
-              </h2>
-              <ShopLink href="/gallery">View the gallery</ShopLink>
-            </div>
-            <div className="shop-product-photos">
-              {photos.map(({ src, alt }) => (
-                <div key={src}>
-                  <Image src={src} alt={alt} fill sizes="(max-width: 1150px) 22vw, 260px" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <GalleryGrid
+          productPhotos={photos}
+          title={product.tag === "Blue can" ? "The blue can in the wild" : "Tropical in the wild"}
+        />
       )}
 
       {other && (
