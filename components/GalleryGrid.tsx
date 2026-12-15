@@ -57,7 +57,7 @@ export default function GalleryGrid({
             <span role="status">{images.length} photos</span>
           </div>
         )}
-        <ul className={`shop-gallery-grid ${productPhotos ? "shop-product-photos" : full ? "shop-gallery-full" : ""}`}>
+        <ul className={`shop-gallery-grid ${productPhotos ? "shop-product-photos" : full ? "shop-gallery-full" : "shop-gallery-four"}`}>
           {images.map((image, position) => (
             <li key={image.src}>
               <button

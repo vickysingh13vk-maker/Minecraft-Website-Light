@@ -111,17 +111,9 @@ export default function Page(props: Props) {
         </div>
       </div>
 
-      <section id="details" className="shop-section shop-ways" aria-labelledby="details-title">
+      <section id="details" className="shop-section" aria-labelledby="details-title">
         <div className="shop-wrap">
           <h2 id="details-title" className="shop-title shop-section-title">Product details</h2>
-          <ul className="shop-stats" aria-label="Key facts">
-            {product.highlights.map(({ k, v }) => (
-              <li key={k + v}>
-                <strong>{k}</strong>
-                <span>{v}</span>
-              </li>
-            ))}
-          </ul>
           <dl className="shop-specs">
             {[...(product.details ?? []), ...packDetails].map(({ k, v }) => {
               const Icon = specIcons[k] ?? Info;
