@@ -2,7 +2,7 @@ import { minecraftShopUrl } from "@/lib/shop";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Citrus, Clock, Candy, Info, Package, Ruler, Scale, ShieldCheck, Snowflake, Sparkles, ShoppingBag } from "lucide-react";
 import { products, packDetails } from "@/lib/products";
 import { gallery } from "@/lib/gallery";
 import GalleryGrid from "@/components/GalleryGrid";
@@ -11,6 +11,18 @@ import JsonLd from "@/components/JsonLd";
 import { siteUrl } from "@/lib/site";
 
 type Props = { params: { slug: string } };
+
+const specIcons: Record<string, typeof Info> = {
+  Juice: Citrus,
+  "Flavours & colours": Sparkles,
+  Sugar: Candy,
+  Format: Package,
+  "Shelf life": Clock,
+  Serving: Snowflake,
+  Age: ShieldCheck,
+  "Can size": Ruler,
+  "Can weight": Scale,
+};
 
 export const generateStaticParams = () => products.map(({ slug }) => ({ slug }));
 
@@ -102,44 +114,61 @@ export default function Page(props: Props) {
       <section id="details" className="shop-section shop-ways" aria-labelledby="details-title">
         <div className="shop-wrap">
           <h2 id="details-title" className="shop-title shop-section-title">Product details</h2>
-          <dl className="shop-spec">
-            {[...(product.details ?? []), ...packDetails].map(({ k, v }) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
+          <ul className="shop-stats" aria-label="Key facts">
+            {product.highlights.map(({ k, v }) => (
+              <li key={k + v}>
+                <strong>{k}</strong>
+                <span>{v}</span>
+              </li>
             ))}
+          </ul>
+          <dl className="shop-specs">
+            {[...(product.details ?? []), ...packDetails].map(({ k, v }) => {
+              const Icon = specIcons[k] ?? Info;
+              return (
+                <div key={k}>
+                  <span className="shop-spec-icon" aria-hidden="true"><Icon size={20} /></span>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              );
+            })}
           </dl>
-          <p className="shop-note">{product.sugarNote ? `${product.sugarNote} ` : ""}Always check the can label for ingredients, allergens and the best-before date.</p>
+          <p className="shop-note">{product.sugarNote?.startsWith("*") ? `${product.sugarNote} ` : ""}Always check the can label for ingredients, allergens and the best-before date.</p>
         </div>
       </section>
 
       <section id="nutrition" className="shop-section" aria-labelledby="nutrition-title">
-        <div className="shop-wrap shop-info-grid">
+        <div className="shop-wrap shop-info-grid shop-taste">
           <div>
             <h2 id="nutrition-title" className="shop-title">Taste &amp; nutrition</h2>
-            <p>{product.long}</p>
-            {product.sugarNote && <p>{product.sugarNote}</p>}
+            <p className="shop-taste-lead">{product.long}</p>
+            {product.sugarNote && (
+              <p className="shop-callout">{product.sugarNote}</p>
+            )}
             <p>See the can label for the full ingredients, nutrition and allergen information.</p>
             <ShopLink href="/contact">Ask about this drink</ShopLink>
           </div>
           {product.nutrition ? (
-          <table className="shop-nutrition">
-            <caption>Typical nutrition values</caption>
-            <thead>
-              <tr><th scope="col">Nutrient</th><th scope="col">Per 100 ml</th></tr>
-            </thead>
-            <tbody>
-              {product.nutrition?.map(({ label, value, indent }) => (
-                <tr key={label}>
-                  <th scope="row" className={indent ? "shop-nutrient-sub" : undefined}>{label}</th>
-                  <td>{value}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            <table className="shop-nutrition">
+              <caption>
+                <span>Nutrition information</span>
+                <small>Typical values per 100 ml</small>
+              </caption>
+              <thead className="sr-only">
+                <tr><th scope="col">Nutrient</th><th scope="col">Per 100 ml</th></tr>
+              </thead>
+              <tbody>
+                {product.nutrition.map(({ label, value, indent }) => (
+                  <tr key={label} className={indent ? "shop-nutrient-sub" : label === "Energy" ? "shop-nutrient-key" : undefined}>
+                    <th scope="row">{label}</th>
+                    <td>{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           ) : (
-            <p className="shop-note">Nutrition values for this flavour are on the can label.</p>
+            <p className="shop-callout">Nutrition values for this flavour are on the can label.</p>
           )}
         </div>
       </section>
