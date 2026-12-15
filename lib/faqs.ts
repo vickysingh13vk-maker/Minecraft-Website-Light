@@ -22,7 +22,7 @@ export const faqs = [
   },
   {
     q: "Do Minecraft Drinks contain sugar?",
-    a: "Tropical has no added sugar and contains naturally occurring sugars. Chorus Fruit Golden Apple Melon is made with 30% apple juice and its nutrition table lists 2.8 g of sugars per 100 ml.",
+    a: "Tropical has no added sugar and contains naturally occurring sugars. Chorus Fruit Golden Apple Melon contains sugar: it is made with 30% apple juice and its nutrition table lists 2.8 g of sugars per 100 ml.",
     link: { href: "/products", label: "See nutrition details" },
   },
   {

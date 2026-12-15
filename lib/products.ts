@@ -53,12 +53,14 @@ export const products: Product[] = [
     ],
     details: [
       { k: "Juice", v: "30% apple juice" },
+      { k: "Sugar", v: "Contains sugar (2.8 g sugars per 100 ml)" },
     ],
     features: [
       "Made with 30% apple juice",
       "The extra power-up for Minecraft fans",
     ],
-    chips: ["330 ml", "30% apple juice", "Best served chilled"],
+    chips: ["330 ml", "30% apple juice", "Contains sugar"],
+    sugarNote: "Contains sugar: 2.8 g of sugars per 100 ml.",
     nutrition: sharedNutrition,
     bg: "linear-gradient(180deg, #EAF5FF 0%, #CFE8FA 100%)",
     accent: "#2A9DE0",

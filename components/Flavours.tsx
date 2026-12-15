@@ -45,7 +45,7 @@ export default function Flavours({ full = false }) {
             ))}
           </ul>
           <p className="shop-note">
-            <strong>Both flavours</strong> · 330 ml · Made with 30% juice. *Tropical has no added sugar and contains naturally occurring sugars.
+            <strong>Both flavours</strong> · 330 ml · Made with 30% juice. *Tropical has no added sugar and contains naturally occurring sugars. Chorus Fruit Golden Apple Melon contains sugar.
           </p>
         </div>
       </section>
