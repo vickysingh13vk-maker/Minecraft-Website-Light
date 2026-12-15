@@ -764,3 +764,20 @@ a.shop-link {
 @media (max-width: 760px) {
   .shop-footer-links a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* Product details spec grid */
+.shop-spec {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.shop-spec > div {
+  padding: 14px 16px;
+  border: 2px solid var(--shop-ink);
+  background: #fffefa;
+}
+.shop-spec dt { color: var(--shop-muted); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.shop-spec dd { margin: 4px 0 0; font-weight: 700; font-size: 17px; line-height: 1.35; }
+@media (max-width: 900px) { .shop-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .shop-spec { grid-template-columns: minmax(0, 1fr); } }

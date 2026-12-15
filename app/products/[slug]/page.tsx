@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
-import { products } from "@/lib/products";
+import { products, packDetails } from "@/lib/products";
 import { gallery } from "@/lib/gallery";
 import GalleryGrid from "@/components/GalleryGrid";
 import { ShopLink } from "@/components/ShopUI";
@@ -71,6 +71,21 @@ export default function Page(props: Props) {
           </div>
         </div>
       </div>
+
+      <section id="details" className="shop-section shop-ways" aria-labelledby="details-title">
+        <div className="shop-wrap">
+          <h2 id="details-title" className="shop-title shop-section-title">Product details</h2>
+          <dl className="shop-spec">
+            {[...(product.details ?? []), ...packDetails].map(({ k, v }) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="shop-note">*No added sugar. Contains naturally occurring sugars. Always check the can label for ingredients, allergens and the best-before date.</p>
+        </div>
+      </section>
 
       <section id="nutrition" className="shop-section" aria-labelledby="nutrition-title">
         <div className="shop-wrap shop-info-grid">
