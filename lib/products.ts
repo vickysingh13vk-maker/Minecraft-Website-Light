@@ -63,7 +63,7 @@ export const products: Product[] = [
       "The extra power-up for Minecraft fans",
     ],
     chips: ["330 ml", "30% apple juice", "Contains sugar"],
-    imgW: 705,
+    imgW: 609,
     imgH: 1600,
     sugarNote: "Contains sugar: 2.8 g of sugars per 100 ml.",
     nutrition: sharedNutrition,
