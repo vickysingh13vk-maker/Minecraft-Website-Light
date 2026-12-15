@@ -1016,3 +1016,46 @@ header {
     grid-template-columns: 1fr;
   }
 }
+
+/* Hero animation (CSS only, no JS; disabled for reduced motion) */
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes canInA {
+  from { opacity: 0; transform: translateY(70px) rotate(-26deg) scale(0.9); }
+  to { opacity: 1; transform: rotate(-12deg); }
+}
+@keyframes canInB {
+  from { opacity: 0; transform: translateY(70px) rotate(26deg) scale(0.9); }
+  to { opacity: 1; transform: rotate(12deg) translateY(-4%); }
+}
+@keyframes canFloatA {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(-10deg) translateY(-14px); }
+}
+@keyframes canFloatB {
+  0%, 100% { transform: rotate(12deg) translateY(-4%); }
+  50% { transform: rotate(14deg) translateY(calc(-4% - 12px)); }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.45; transform: scale(0.7) rotate(45deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy .eyebrow { animation: heroRise 0.7s ease-out both; }
+  .hero-copy h1 { animation: heroRise 0.8s ease-out 0.12s both; }
+  .hero-copy p { animation: heroRise 0.8s ease-out 0.26s both; }
+  .hero-copy .actions { animation: heroRise 0.8s ease-out 0.4s both; }
+  .scene img:first-of-type {
+    animation: canInA 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.2s both,
+      canFloatA 6s ease-in-out 1.1s infinite;
+  }
+  .scene img + img {
+    animation: canInB 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.4s both,
+      canFloatB 6.5s ease-in-out 1.3s infinite;
+  }
+  .scene .star { animation: starTwinkle 2.6s ease-in-out infinite; }
+  .scene .star:nth-of-type(2) { animation-delay: 0.8s; }
+  .scene .star:last-child { animation-delay: 1.6s; }
+}
