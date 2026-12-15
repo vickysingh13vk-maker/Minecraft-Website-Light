@@ -105,8 +105,8 @@ export default function Page() {
             ))}
           </ul>
           <div className={styles.rangeNote}>
-            <p><strong>Both flavours</strong> · 330 ml · No added sugar*</p>
-            <p>*Contains naturally occurring sugars. Not for sale to under 16s.</p>
+            <p><strong>Both flavours</strong> · 330 ml · Made with 30% juice</p>
+            <p>Tropical: no added sugar*. *Contains naturally occurring sugars. Not for sale to under 16s.</p>
           </div>
         </div>
       </section>
@@ -144,10 +144,9 @@ export default function Page() {
               Urban Pouch - The Retail Division of Urban Shelf.
             </p>
             <p>
-              Urban Shelf helps independent UK retailers find new products and
-              buy from leading brands. Its wholesale platform, sales team and
-              delivery service help shops get products like Minecraft Drinks
-              onto their shelves.
+              Urban Pouch brings Minecraft Drinks to shops across the UK and
+              online, so you can pick up a can near you or order through
+              Urban Shelf.
             </p>
           </div>
           <div className={styles.brandCard}>
@@ -162,7 +161,7 @@ export default function Page() {
         <div className={`${styles.inner} ${styles.storeInner}`}>
           <div>
             <h2 id="about-store-title">Shop Minecraft Drinks online</h2>
-            <p>Choose either flavour on Urban Shelf. Ordering requires an approved trade account.</p>
+            <p>Choose either flavour and buy online on Urban Shelf.</p>
           </div>
           <Link className="btn secondary" href={minecraftShopUrl}>
             <ShoppingBag size={18} aria-hidden="true" /> Buy Now

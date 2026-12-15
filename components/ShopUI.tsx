@@ -28,7 +28,7 @@ export function StoreCTA() {
       <div className="shop-wrap shop-cta-inner">
         <div>
           <h2 className="shop-title">Shop Minecraft Drinks online</h2>
-          <p>Choose your flavour on Urban Shelf. Ordering is through an approved trade account.</p>
+          <p>Choose your flavour and buy online on Urban Shelf.</p>
         </div>
         <Link className="btn secondary" href={minecraftShopUrl}>
           <ShoppingBag size={18} aria-hidden="true" /> Buy Now
@@ -51,7 +51,7 @@ export function WaysToBuy() {
     {
       icon: ShoppingBag,
       title: "Order online",
-      text: "Browse both flavours on Urban Shelf. Ordering requires an approved trade account.",
+      text: "Browse both flavours and buy online on Urban Shelf.",
       cta: "Buy Now",
       href: minecraftShopUrl,
       external: true,
@@ -59,7 +59,7 @@ export function WaysToBuy() {
     {
       icon: MapPin,
       title: "Find a shop",
-      text: `${stores.length} stockists so far. Search by town or postcode and get directions in one tap.`,
+      text: `${stores.length} shops so far. Search by town or postcode and get directions in one tap.`,
       cta: "Find a store",
       href: "/stores",
     },

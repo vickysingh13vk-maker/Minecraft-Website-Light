@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Minecraft Drinks UK",
   },
   description:
-    "Official Minecraft fruit juice drinks in the UK: Chorus Fruit Golden Apple Melon and Tropical, 330 ml cans with no added sugar. See nutrition, find a shop or buy online.",
+    "Official Minecraft fruit juice drinks in the UK: Chorus Fruit Golden Apple Melon and Tropical, 330 ml cans made with 30% juice. See details, find a shop or buy online.",
   openGraph: {
     type: "website",
     images: ["/og-image.jpg"],

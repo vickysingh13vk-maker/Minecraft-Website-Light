@@ -7,7 +7,7 @@ import { minecraftShopUrl } from "@/lib/shop";
 export const faqs = [
   {
     q: "Where can I buy Minecraft Drinks in the UK?",
-    a: "Radlberger Minecraft Drinks are sold to UK shops and retailers through Urban Shelf, and you can browse both flavours there. Ordering requires an approved trade account. To buy a single can, use our Find a store page to see which shops stock them.",
+    a: "You can buy Radlberger Minecraft Drinks online through Urban Shelf, or use our Find a store page to see which UK shops stock them near you.",
     link: { href: minecraftShopUrl, label: "Buy Now" },
   },
   {
@@ -22,12 +22,12 @@ export const faqs = [
   },
   {
     q: "Do Minecraft Drinks contain sugar?",
-    a: "Both flavours have no added sugar and contain naturally occurring sugars. The published nutrition values list 2.8 g of sugars per 100 ml.",
+    a: "Tropical has no added sugar and contains naturally occurring sugars. Chorus Fruit Golden Apple Melon is made with 30% apple juice and its nutrition table lists 2.8 g of sugars per 100 ml.",
     link: { href: "/products", label: "See nutrition details" },
   },
   {
     q: "How many calories are in a Minecraft drink?",
-    a: "Chorus Fruit Golden Apple Melon has 57 kJ (13 kcal) per 100 ml, which is about 43 kcal in a 330 ml can. Check the label on your can for the nutrition values for that flavour.",
+    a: "Chorus Fruit Golden Apple Melon has 57 kJ (13 kcal) per 100 ml, which is about 43 kcal in a 330 ml can. For Tropical, check the nutrition values on the can label.",
     link: { href: "/products/chorus-fruit-golden-apple-melon", label: "See the nutrition table" },
   },
   {
@@ -40,7 +40,7 @@ export const faqs = [
   },
   {
     q: "Who makes the official Minecraft drink?",
-    a: "The drinks are Radlberger Minecraft fruit juice drinks, made in Austria and officially licensed. In the UK they are distributed by Urban Pouch, the retail division of Urban Shelf. Some shops list the brand as Radiberger, but the maker is Radlberger.",
+    a: "The drinks are Radlberger Minecraft fruit juice drinks and are officially licensed. In the UK they are distributed by Urban Pouch, the retail division of Urban Shelf.",
     link: { href: "/about", label: "About Minecraft Drinks" },
   },
   {
@@ -53,18 +53,13 @@ export const faqs = [
     link: { href: "/products/chorus-fruit-golden-apple-melon", label: "Meet Golden Apple" },
   },
   {
-    q: "How many cans are in a case of Minecraft Drinks?",
-    a: "Trade orders come as 24 cans per tray, in 330 ml cans.",
-    link: { href: minecraftShopUrl, label: "Order on Urban Shelf" },
-  },
-  {
-    q: "How can my shop stock Minecraft Drinks?",
-    a: "Urban Shelf supplies independent UK shops. Order Minecraft Drinks through Urban Shelf with an approved trade account, or contact the Urban Pouch team with any questions.",
-    link: { href: "/contact", label: "Contact us" },
-  },
-  {
     q: "How long do Minecraft Drinks last?",
     a: "The shelf life is 15 months. Check the best-before date printed on your can. The drinks are best served chilled.",
+  },
+  {
+    q: "Do Minecraft Drinks contain artificial flavours or colours?",
+    a: "Tropical is made with 30% fruit juice, without artificial flavours or colours. For Chorus Fruit Golden Apple Melon, read the ingredient list on the can.",
+    link: { href: "/products/tropical", label: "See Tropical" },
   },
   {
     q: "Where can I check ingredients and allergens?",

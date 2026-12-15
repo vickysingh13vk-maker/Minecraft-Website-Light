@@ -53,18 +53,12 @@ export default function StoresPage() {
         </div>
       </section>
       <section className="shop-section shop-ways" aria-labelledby="stores-help-title">
-        <div className="shop-wrap shop-info-grid">
-          <div>
-            <h2 id="stores-help-title" className="shop-title">Can&rsquo;t see a shop near you?</h2>
-            <p>New shops are added as they stock Minecraft Drinks. You can order both flavours online, or tell us about a shop you&rsquo;d like to see them in.</p>
-          </div>
-          <div>
-            <h3 className="shop-title" style={{ fontSize: 28 }}>Are you a retailer?</h3>
-            <p>Urban Shelf supplies independent UK shops. Ordering requires an approved trade account.</p>
-            <div className="shop-actions">
-              <Link className="btn" href={minecraftShopUrl}>Buy Now</Link>
-              <Link className="shop-link" href="/contact">Contact us</Link>
-            </div>
+        <div className="shop-wrap">
+          <h2 id="stores-help-title" className="shop-title">Can&rsquo;t see a shop near you?</h2>
+          <p>New shops are added as they stock Minecraft Drinks. You can also buy both flavours online.</p>
+          <div className="shop-actions">
+            <Link className="btn" href={minecraftShopUrl}>Buy Now</Link>
+            <Link className="shop-link" href="/contact">Tell us about a shop</Link>
           </div>
         </div>
       </section>

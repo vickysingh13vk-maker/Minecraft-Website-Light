@@ -40,7 +40,7 @@ export function Hero() {
       <ul className="strip shop-home-strip" aria-label="Drink range details">
         <li>Fruit juice drinks</li>
         <li>330 ml cans</li>
-        <li>No added sugar<small>Contains naturally occurring sugars</small></li>
+        <li>Made with 30% juice<small>Apple juice in Golden Apple, fruit juice in Tropical</small></li>
         <li>16+ only</li>
       </ul>
     </>

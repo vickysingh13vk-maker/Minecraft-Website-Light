@@ -28,9 +28,9 @@ export default function Flavours({ full = false }) {
                   <h3>{product.name}</h3>
                   <p>{product.body}</p>
                   <ul className="shop-chips" aria-label="Key facts">
-                    <li>330 ml</li>
-                    <li>No added sugar*</li>
-                    <li>Best served chilled</li>
+                    {product.chips.map((chip) => (
+                      <li key={chip}>{chip}</li>
+                    ))}
                   </ul>
                   <div className="shop-flavour-actions">
                     <a className="btn" href={minecraftShopUrl} aria-label={`Buy Now: ${product.name} on Urban Shelf`}>
@@ -45,7 +45,7 @@ export default function Flavours({ full = false }) {
             ))}
           </ul>
           <p className="shop-note">
-            <strong>Both flavours</strong> · 330 ml · No added sugar. Contains naturally occurring sugars.
+            <strong>Both flavours</strong> · 330 ml · Made with 30% juice. *Tropical has no added sugar and contains naturally occurring sugars.
           </p>
         </div>
       </section>

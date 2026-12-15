@@ -20,7 +20,7 @@ function getProduct({ params }: Props) {
 
 export function generateMetadata(props: Props) {
   const product = getProduct(props);
-  const description = `${product.name} Minecraft fruit juice drink, 330 ml can. ${product.body} See nutrition, product details and where to buy in the UK.`;
+  const description = `${product.name} Minecraft fruit juice drink, 330 ml can. ${product.body} See product details and where to buy in the UK.`;
   return {
     title: `Minecraft ${product.name} Drink`,
     description,
@@ -110,7 +110,7 @@ export default function Page(props: Props) {
               </div>
             ))}
           </dl>
-          <p className="shop-note">*No added sugar. Contains naturally occurring sugars. Always check the can label for ingredients, allergens and the best-before date.</p>
+          <p className="shop-note">{product.sugarNote ? `${product.sugarNote} ` : ""}Always check the can label for ingredients, allergens and the best-before date.</p>
         </div>
       </section>
 
@@ -119,9 +119,11 @@ export default function Page(props: Props) {
           <div>
             <h2 id="nutrition-title" className="shop-title">Taste &amp; nutrition</h2>
             <p>{product.long}</p>
-            <p>No added sugar. Contains naturally occurring sugars. See the can label for the full ingredients and allergen information.</p>
+            {product.sugarNote && <p>{product.sugarNote}</p>}
+            <p>See the can label for the full ingredients, nutrition and allergen information.</p>
             <ShopLink href="/contact">Ask about this drink</ShopLink>
           </div>
+          {product.nutrition ? (
           <table className="shop-nutrition">
             <caption>Typical nutrition values</caption>
             <thead>
@@ -136,6 +138,9 @@ export default function Page(props: Props) {
               ))}
             </tbody>
           </table>
+          ) : (
+            <p className="shop-note">Nutrition values for this flavour are on the can label.</p>
+          )}
         </div>
       </section>
 

@@ -13,6 +13,9 @@ export type Product = {
   details?: { k: string; v: string }[];
   features?: string[];
   nutrition?: { label: string; value: string; indent?: boolean }[];
+  chips: string[];
+  /** Footnote shown under the details when a claim carries an asterisk. */
+  sugarNote?: string;
 };
 
 export const sharedNutrition = [
@@ -27,11 +30,11 @@ export const sharedNutrition = [
 
 export const packDetails = [
   { k: "Format", v: "330 ml can" },
-  { k: "Pack size", v: "24 cans per tray" },
-  { k: "Made in", v: "Austria" },
   { k: "Shelf life", v: "15 months (see the can for the best-before date)" },
   { k: "Serving", v: "Best served chilled" },
   { k: "Age", v: "16+ only" },
+  { k: "Can size", v: "5.8 × 5.8 × 14.5 cm" },
+  { k: "Can weight", v: "380 g" },
 ];
 
 export const products: Product[] = [
@@ -46,20 +49,16 @@ export const products: Product[] = [
     long: "The name comes from Minecraft. The taste comes from apple, grape and watermelon, with 30% apple juice in every can of Golden Apple.",
     highlights: [
       { k: "30%", v: "Apple Juice" },
-      { k: "No Added", v: "Sugar*" },
-      { k: "2.8g", v: "Sugar Per 100ml" },
+      { k: "2.8g", v: "Sugars per 100ml" },
     ],
     details: [
       { k: "Juice", v: "30% apple juice" },
-      { k: "Sugar", v: "No added sugar*" },
     ],
     features: [
-      "No added sugar*",
-      "Real apple juice: the legendary Golden Apple, ready to drink",
-      "Only natural flavours",
-      "Only 2.8g sugar per 100ml",
+      "Made with 30% apple juice",
       "The extra power-up for Minecraft fans",
     ],
+    chips: ["330 ml", "30% apple juice", "Best served chilled"],
     nutrition: sharedNutrition,
     bg: "linear-gradient(180deg, #EAF5FF 0%, #CFE8FA 100%)",
     accent: "#2A9DE0",
@@ -72,18 +71,19 @@ export const products: Product[] = [
     name: "Tropical",
     flavor: "Fruit juice drink",
     body: "A bright tropical flavour, best served chilled.",
-    long: "Radlberger Minecraft Tropical is a 330 ml fruit juice drink, made with 30% fruit juice and no artificial flavours or colours. Its published nutrition values match the Chorus Fruit Golden Apple Melon flavour. Serve chilled.",
+    long: "Radlberger Minecraft Tropical is a 330 ml fruit juice drink, made with 30% fruit juice and no artificial flavours or colours. Serve chilled.",
     highlights: [
+      { k: "30%", v: "Fruit Juice" },
       { k: "No Added", v: "Sugar*" },
-      { k: "13 kcal", v: "Per 100 ml" },
-      { k: "2.8 g", v: "Sugars per 100 ml" },
+      { k: "No Artificial", v: "Flavours or Colours" },
     ],
     details: [
       { k: "Juice", v: "30% fruit juice" },
       { k: "Flavours & colours", v: "No artificial flavours or colours" },
       { k: "Sugar", v: "No added sugar*" },
     ],
-    nutrition: sharedNutrition,
+    chips: ["330 ml", "30% fruit juice", "No added sugar*"],
+    sugarNote: "*No added sugar. Contains naturally occurring sugars.",
     bg: "linear-gradient(180deg, #FFF8E1 0%, #FFE9A8 100%)",
     accent: "#F5B81F",
   },
