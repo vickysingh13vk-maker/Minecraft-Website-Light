@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/gallery", "monthly", 0.5],
     ["/faq", "monthly", 0.6],
     ["/contact", "monthly", 0.6],
+    ["/privacy", "yearly", 0.2],
     ["/trademarks", "yearly", 0.2],
   ];
   return pages.map(([path, changeFrequency, priority]) => ({

@@ -35,6 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {[
                 ...links,
                 [minecraftShopUrl, "Buy Now"],
+                ["/privacy", "Privacy & cookies"],
                 ["/trademarks", "Trademarks"],
               ].map(([href, title]) => (
                 <Link key={href} href={href}>{title}</Link>
