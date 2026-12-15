@@ -6,7 +6,7 @@ import { faqs } from "@/lib/faqs";
 export const metadata = {
   title: "Minecraft Drinks FAQs",
   description:
-    "Answers about Minecraft Drinks UK: the two flavours, juice content, sugar, the 16+ age restriction, and where to buy Chorus Fruit Golden Apple Melon and Tropical.",
+    "Answers about Minecraft Drinks UK: the two flavours, juice content, sugar, and where to buy Chorus Fruit Golden Apple Melon and Tropical.",
   alternates: { canonical: "/faq" },
 };
 

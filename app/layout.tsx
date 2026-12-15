@@ -70,7 +70,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               © 2026 Urban Pouch - The Retail Division of Urban Shelf. MINECRAFT and the MINECRAFT
               logo are trademarks of Mojang AB / Microsoft Corp. Used under
               license. All beverage products are independently formulated and
-              distributed by Urban Pouch. Not for sale to persons under 16.
+              distributed by Urban Pouch.
             </small>
           </div>
         </footer>

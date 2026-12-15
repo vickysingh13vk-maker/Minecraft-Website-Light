@@ -31,14 +31,6 @@ export const faqs = [
     link: { href: "/products/chorus-fruit-golden-apple-melon", label: "See the nutrition table" },
   },
   {
-    q: "Is the Minecraft drink suitable for children?",
-    a: "No. Minecraft Drinks are not for sale to anyone under 16, so the age guidance on the can is 16+.",
-  },
-  {
-    q: "Is there an age restriction?",
-    a: "Yes. These drinks are not for sale to anyone under 16.",
-  },
-  {
     q: "Who makes the official Minecraft drink?",
     a: "The drinks are Radlberger Minecraft fruit juice drinks and are officially licensed. In the UK they are distributed by Urban Pouch, the retail division of Urban Shelf.",
     link: { href: "/about", label: "About Minecraft Drinks" },

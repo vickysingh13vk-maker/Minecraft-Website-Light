@@ -2,7 +2,7 @@ import { minecraftShopUrl } from "@/lib/shop";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Citrus, Clock, Candy, Info, Package, Ruler, Scale, ShieldCheck, Snowflake, Sparkles, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Citrus, Clock, Candy, Info, Package, Ruler, Scale, Snowflake, Sparkles, ShoppingBag } from "lucide-react";
 import { products, packDetails } from "@/lib/products";
 import { gallery } from "@/lib/gallery";
 import GalleryGrid from "@/components/GalleryGrid";
@@ -19,7 +19,6 @@ const specIcons: Record<string, typeof Info> = {
   Format: Package,
   "Shelf life": Clock,
   Serving: Snowflake,
-  Age: ShieldCheck,
   "Can size": Ruler,
   "Can weight": Scale,
 };
@@ -99,7 +98,6 @@ export default function Page(props: Props) {
               <ul className="shop-product-facts">
                 <li>330 ml</li>
                 <li>Best served chilled</li>
-                <li>16+ only</li>
               </ul>
               <div className="shop-actions">
                 <Link className="btn" href={minecraftShopUrl}><ShoppingBag size={18} aria-hidden="true" /> Buy Now</Link>

@@ -82,7 +82,7 @@ export default function Contact() {
           </div>
           <div>
             <h2 className="shop-title">Common questions</h2>
-            <p>Find quick answers about flavours, labels and age restrictions.</p>
+            <p>Find quick answers about flavours, labels and where to buy.</p>
             <Link className="shop-link" href="/faq">Read the FAQs</Link>
           </div>
         </aside>

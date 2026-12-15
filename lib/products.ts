@@ -35,7 +35,6 @@ export const packDetails = [
   { k: "Format", v: "330 ml can" },
   { k: "Shelf life", v: "15 months (see the can for the best-before date)" },
   { k: "Serving", v: "Best served chilled" },
-  { k: "Age", v: "16+ only" },
   { k: "Can size", v: "5.8 × 5.8 × 14.5 cm" },
   { k: "Can weight", v: "380 g" },
 ];

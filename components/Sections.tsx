@@ -41,7 +41,7 @@ export function Hero() {
         <li>Fruit juice drinks</li>
         <li>330 ml cans</li>
         <li>Made with 30% juice<small>Apple juice in Chorus Fruit Golden Apple Melon, fruit juice in Tropical</small></li>
-        <li>16+ only</li>
+        <li>Officially licensed</li>
       </ul>
     </>
   );

@@ -105,7 +105,7 @@ export default function Page() {
           </ul>
           <div className={styles.rangeNote}>
             <p><strong>Both flavours</strong> · 330 ml · Made with 30% juice</p>
-            <p>Tropical: no added sugar*. *Contains naturally occurring sugars. Not for sale to under 16s.</p>
+            <p>Tropical: no added sugar*. *Contains naturally occurring sugars.</p>
           </div>
         </div>
       </section>
