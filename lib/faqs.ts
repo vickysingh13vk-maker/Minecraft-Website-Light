@@ -53,6 +53,10 @@ export const faqs = [
     link: { href: "/products/chorus-fruit-golden-apple-melon", label: "See Chorus Fruit Golden Apple Melon" },
   },
   {
+    q: "How should I store Minecraft Drinks?",
+    a: "Protect Chorus Fruit Golden Apple Melon from light, heat and frost. The best-before date is printed on the base of the can, and the drinks are best served chilled.",
+  },
+  {
     q: "How long do Minecraft Drinks last?",
     a: "The shelf life is 15 months. Check the best-before date printed on your can. The drinks are best served chilled.",
   },

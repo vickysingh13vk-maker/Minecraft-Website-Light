@@ -57,6 +57,8 @@ export const products: Product[] = [
     details: [
       { k: "Juice", v: "30% apple juice" },
       { k: "Sugar", v: "Contains sugar (2.8 g sugars per 100 ml)" },
+      { k: "Best before", v: "Printed on the base of the can" },
+      { k: "Storage", v: "Protect from light, heat and frost" },
     ],
     features: [
       "Made with 30% apple juice",
