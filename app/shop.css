@@ -273,7 +273,7 @@ a.shop-link {
 
 .shop-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(10px, 2vw, 20px);
 }
 
@@ -760,4 +760,7 @@ a.shop-link {
 @media (max-width: 760px) {
   .shop-ways-grid { grid-template-columns: minmax(0, 1fr); }
 }
-.shop-header .brand { min-height: 44px; display: inline-flex; align-items: center; }
+.brand { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 760px) {
+  .shop-footer-links a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
