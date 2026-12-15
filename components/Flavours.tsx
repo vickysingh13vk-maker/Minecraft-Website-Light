@@ -22,7 +22,7 @@ export default function Flavours({ full = false }) {
               <li key={product.slug} className="shop-flavour" style={{ backgroundImage: product.bg }}>
                 <div className="shop-can-display">
                   <span className="shop-can-label">{product.tag}</span>
-                  <Image src={product.src} alt={product.alt} width={634} height={1600} sizes="112px" />
+                  <Image src={product.src} alt={product.alt} width={product.imgW} height={product.imgH} sizes="112px" />
                 </div>
                 <div className="shop-flavour-copy">
                   <h3>{product.name}</h3>

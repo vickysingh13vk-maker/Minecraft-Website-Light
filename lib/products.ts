@@ -14,6 +14,9 @@ export type Product = {
   features?: string[];
   nutrition?: { label: string; value: string; indent?: boolean }[];
   chips: string[];
+  /** Intrinsic size of the can image (px). */
+  imgW: number;
+  imgH: number;
   /** Footnote shown under the details when a claim carries an asterisk. */
   sugarNote?: string;
 };
@@ -60,6 +63,8 @@ export const products: Product[] = [
       "The extra power-up for Minecraft fans",
     ],
     chips: ["330 ml", "30% apple juice", "Contains sugar"],
+    imgW: 705,
+    imgH: 1600,
     sugarNote: "Contains sugar: 2.8 g of sugars per 100 ml.",
     nutrition: sharedNutrition,
     bg: "linear-gradient(180deg, #EAF5FF 0%, #CFE8FA 100%)",
@@ -85,6 +90,8 @@ export const products: Product[] = [
       { k: "Sugar", v: "No added sugar*" },
     ],
     chips: ["330 ml", "30% fruit juice", "No added sugar*"],
+    imgW: 634,
+    imgH: 1600,
     sugarNote: "*No added sugar. Contains naturally occurring sugars.",
     bg: "linear-gradient(180deg, #FFF8E1 0%, #FFE9A8 100%)",
     accent: "#F5B81F",

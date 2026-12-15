@@ -76,8 +76,8 @@ export default function Page(props: Props) {
               className="shop-product-can"
               src={product.src}
               alt={product.alt}
-              width={634}
-              height={1600}
+              width={product.imgW}
+              height={product.imgH}
               priority
               sizes="(max-width: 480px) 132px, 200px"
             />

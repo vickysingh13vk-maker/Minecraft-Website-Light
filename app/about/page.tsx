@@ -81,8 +81,8 @@ export default function Page() {
                   <Image
                     src={product.src}
                     alt={product.alt}
-                    width={634}
-                    height={1600}
+                    width={product.imgW}
+                    height={product.imgH}
                     sizes="96px"
                   />
                 </div>
