@@ -1,13 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  async redirects() {
-    return ["/trade", "/quote/b2b", "/quote/b2c"].map((source) => ({
-      source,
-      destination: "/contact",
-      permanent: false,
-    }));
-  },
+  // Static export: the site has no server-side features, so it deploys as plain
+  // files (Cloudflare Workers static assets, Netlify, etc.). Redirects live in
+  // public/_redirects.
+  output: "export",
+  images: { unoptimized: true },
   poweredByHeader: false,
   compress: true,
   experimental: {
