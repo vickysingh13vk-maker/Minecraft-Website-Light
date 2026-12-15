@@ -16,7 +16,7 @@ export default function Trademarks() {
           <div className="shop-legal-card">
             <h2 className="shop-title" id="licensing-title">Licensing &amp; distribution</h2>
             <p>MINECRAFT and the MINECRAFT logo are trademarks of Mojang AB / Microsoft Corp. Used under license.</p>
-            <p>All beverage products are independently formulated and distributed by Urban Pouch - The Retail Division of UrbanShelf.</p>
+            <p>All beverage products are independently formulated and distributed by Urban Pouch - The Retail Division of Urban Shelf.</p>
             <ShopLink href="/about">About Minecraft Drinks</ShopLink>
           </div>
         </div>

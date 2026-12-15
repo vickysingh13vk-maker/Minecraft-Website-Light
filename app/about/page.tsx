@@ -9,7 +9,7 @@ import styles from "./about.module.css";
 export const metadata = {
   title: "About Minecraft Drinks",
   description:
-    "Meet the two Minecraft Drinks flavours and learn how Urban Pouch, the retail division of UrbanShelf, brings them to shops in the UK.",
+    "Meet the two Minecraft Drinks flavours and learn how Urban Pouch, the retail division of Urban Shelf, brings them to shops in the UK.",
   alternates: { canonical: "/about" },
 };
 
@@ -141,7 +141,7 @@ export default function Page() {
           <div>
             <h2 id="about-distributor-title">Who brings the drinks to the UK?</h2>
             <p className={styles.distributorLead}>
-              Urban Pouch - The Retail Division of UrbanShelf.
+              Urban Pouch - The Retail Division of Urban Shelf.
             </p>
             <p>
               Urban Shelf helps independent UK retailers find new products and
@@ -152,7 +152,7 @@ export default function Page() {
           </div>
           <div className={styles.brandCard}>
             <Image src="/Images/urban-pouch-logo.png" alt="Urban Pouch" width={561} height={128} sizes="220px" />
-            <p>The Retail Division of <strong>UrbanShelf</strong></p>
+            <p>The Retail Division of <strong>Urban Shelf</strong></p>
             <small>Elevating retailers</small>
           </div>
         </div>
