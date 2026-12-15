@@ -94,7 +94,6 @@ export default function Page(props: Props) {
               sizes="(max-width: 480px) 132px, 200px"
             />
             <div className="shop-product-copy">
-              <span className="shop-can-label">{product.tag}</span>
               <h1 className="shop-title">{product.name}</h1>
               <p>{product.body}</p>
               <ul className="shop-product-facts">
@@ -168,7 +167,7 @@ export default function Page(props: Props) {
       {photos.length > 0 && (
         <GalleryGrid
           productPhotos={photos}
-          title={`${product.tag} in the wild`}
+          title={`${product.name} in the wild`}
         />
       )}
 
@@ -176,8 +175,7 @@ export default function Page(props: Props) {
         <div className="shop-store-cta">
           <div className="shop-wrap shop-cta-inner">
             <div>
-              <h2 className="shop-title">Try {other.tag}</h2>
-              <p>{other.name}</p>
+              <h2 className="shop-title">Try {other.name}</h2>
             </div>
             <Link className="btn secondary" href={`/products/${other.slug}`}>Explore the flavour</Link>
           </div>

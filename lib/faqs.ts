@@ -17,7 +17,7 @@ export const faqs = [
   },
   {
     q: "What are the two Minecraft Drinks flavours?",
-    a: "Chorus Fruit Golden Apple Melon (Golden Apple) and Tropical. Look for the flavour name on the front of the can. Both come in 330 ml cans.",
+    a: "Chorus Fruit Golden Apple Melon and Tropical. Look for the flavour name on the front of the can. Both come in 330 ml cans.",
     link: { href: "/products", label: "See both flavours" },
   },
   {
@@ -50,7 +50,7 @@ export const faqs = [
   {
     q: "What does Chorus Fruit Golden Apple Melon mean?",
     a: "The name comes from the game. Chorus fruit, golden apple and melon are items you find in Minecraft, and the drink tastes of apple, grape and watermelon.",
-    link: { href: "/products/chorus-fruit-golden-apple-melon", label: "Meet Golden Apple" },
+    link: { href: "/products/chorus-fruit-golden-apple-melon", label: "See Chorus Fruit Golden Apple Melon" },
   },
   {
     q: "How long do Minecraft Drinks last?",

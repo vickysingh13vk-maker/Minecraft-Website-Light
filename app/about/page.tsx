@@ -69,7 +69,7 @@ export default function Page() {
           <div className={styles.sectionHeading}>
             <h2 id="about-flavours-title">Meet the two flavours</h2>
             <p>
-              Golden Apple takes its name from three familiar finds in the game.
+              Chorus Fruit Golden Apple Melon takes its name from three familiar finds in the game.
               Tropical takes things somewhere sunnier.
             </p>
           </div>
@@ -77,7 +77,6 @@ export default function Page() {
             {products.map((product) => (
               <li className={styles.flavour} key={product.slug}>
                 <div className={styles.canStage}>
-                  <span className={styles.canLabel}>{product.tag}</span>
                   <Image
                     src={product.src}
                     alt={product.alt}

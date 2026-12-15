@@ -784,8 +784,10 @@ a.shop-link {
   .shop-specs > div:last-child { border-bottom: 0; }
 }
 @media (max-width: 480px) {
-  .shop-specs > div { grid-template-columns: 24px minmax(0, 1fr); row-gap: 2px; }
-  .shop-specs dd { grid-column: 2; }
+  .shop-specs > div { grid-template-columns: 24px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; }
+  .shop-spec-icon { grid-row: 1 / span 2; align-self: center; }
+  .shop-specs dt { grid-column: 2; grid-row: 1; align-self: end; }
+  .shop-specs dd { grid-column: 2; grid-row: 2; align-self: start; }
 }
 
 /* Taste & nutrition */

@@ -44,12 +44,12 @@ export const products: Product[] = [
   {
     slug: "chorus-fruit-golden-apple-melon",
     src: "/Images/chorus-fruit-golden-apple-melon.webp",
-    alt: "Minecraft Drinks Chorus Fruit, Golden Apple & Melon can",
+    alt: "Minecraft Drinks Chorus Fruit Golden Apple Melon can",
     tag: "Golden Apple",
     name: "Chorus Fruit Golden Apple Melon",
     flavor: "Fruit juice drink",
     body: "Crisp apple meets sweet grape and a splash of watermelon. Made with 30% apple juice.",
-    long: "The name comes from Minecraft. The taste comes from apple, grape and watermelon, with 30% apple juice in every can of Golden Apple.",
+    long: "The name comes from Minecraft. The taste comes from apple, grape and watermelon, with 30% apple juice in every can of Chorus Fruit Golden Apple Melon.",
     highlights: [
       { k: "30%", v: "Apple Juice" },
       { k: "2.8g", v: "Sugars per 100ml" },

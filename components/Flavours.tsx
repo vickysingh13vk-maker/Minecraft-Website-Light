@@ -11,7 +11,7 @@ export default function Flavours({ full = false }) {
       {full && (
         <ShopIntro
           title="Pick your flavour"
-          description="Apple, grape and watermelon in Golden Apple. A bright tropical taste in Tropical. Explore each drink to see its taste and nutrition details."
+          description="Apple, grape and watermelon in Chorus Fruit Golden Apple Melon. A bright tropical taste in Tropical. Explore each drink to see its taste and nutrition details."
         />
       )}
       <section id="flavours" className="shop-section" aria-label="Minecraft Drinks flavours">
@@ -21,7 +21,6 @@ export default function Flavours({ full = false }) {
             {products.map((product) => (
               <li key={product.slug} className="shop-flavour" style={{ backgroundImage: product.bg }}>
                 <div className="shop-can-display">
-                  <span className="shop-can-label">{product.tag}</span>
                   <Image src={product.src} alt={product.alt} width={product.imgW} height={product.imgH} sizes="112px" />
                 </div>
                 <div className="shop-flavour-copy">
