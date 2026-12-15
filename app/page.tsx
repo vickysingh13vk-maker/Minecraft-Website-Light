@@ -3,7 +3,7 @@ import Flavours from "@/components/Flavours";
 import GalleryGrid from "@/components/GalleryGrid";
 import Partnership from "@/components/Partnership";
 import Questions from "@/components/Questions";
-import { StoreCTA } from "@/components/ShopUI";
+import { StoreCTA, WaysToBuy } from "@/components/ShopUI";
 
 export const metadata = {
   description: "Discover both flavours and shop Minecraft Drinks on Urban Shelf.",
@@ -17,6 +17,7 @@ export default function Page() {
       <Flavours />
       <Story />
       <GalleryGrid />
+      <WaysToBuy />
       <Partnership />
       <Questions />
       <StoreCTA />

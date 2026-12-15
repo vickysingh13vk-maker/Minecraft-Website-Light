@@ -1,5 +1,5 @@
 import Flavours from "@/components/Flavours";
-import { StoreCTA } from "@/components/ShopUI";
+import { StoreCTA, WaysToBuy } from "@/components/ShopUI";
 
 export const metadata = {
   title: "Flavours",
@@ -11,6 +11,7 @@ export default function Page() {
   return (
     <>
       <Flavours full />
+      <WaysToBuy />
       <StoreCTA />
     </>
   );

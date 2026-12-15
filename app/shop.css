@@ -190,6 +190,16 @@ a.shop-link {
   margin-top: 16px;
 }
 
+@media (min-width: 900px) {
+  .shop-product-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    justify-items: center;
+    gap: clamp(32px, 6vw, 96px);
+  }
+  .shop-product-copy { justify-self: start; }
+}
+
 .shop-product-copy { width: min(100%, 680px); }
 
 .shop-product-copy h1 { margin-top: 14px; font-size: clamp(49px, 6vw, 88px); }
@@ -705,3 +715,49 @@ a.shop-link {
     gap: 10px;
   }
 }
+
+/* Flavour card fact chips */
+.shop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.shop-chips li {
+  padding: 4px 8px;
+  border: 1px solid #365427;
+  background: #f1f7e8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Three ways to get a can */
+.shop-ways { background: #f1f7e8; }
+.shop-ways-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shop-ways-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 3px solid var(--shop-ink);
+  background: #fffefa;
+  box-shadow: 0 4px var(--shop-ink);
+}
+.shop-ways-grid svg { color: #2f6b1f; }
+.shop-ways-grid h3 { margin: 0; font: clamp(24px, 2.6vw, 32px)/1 Pixel, sans-serif; }
+.shop-ways-grid p { margin: 0 0 8px; color: var(--shop-muted); line-height: 1.55; }
+.shop-ways-grid .shop-link { margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 760px) {
+  .shop-ways-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.shop-header .brand { min-height: 44px; display: inline-flex; align-items: center; }

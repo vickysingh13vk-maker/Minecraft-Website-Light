@@ -27,6 +27,11 @@ export default function Flavours({ full = false }) {
                 <div className="shop-flavour-copy">
                   <h3>{product.name}</h3>
                   <p>{product.body}</p>
+                  <ul className="shop-chips" aria-label="Key facts">
+                    <li>330 ml</li>
+                    <li>No added sugar*</li>
+                    <li>Best served chilled</li>
+                  </ul>
                   <div className="shop-flavour-actions">
                     <a className="btn" href={minecraftShopUrl} aria-label={`Buy Now: ${product.name} on Urban Shelf`}>
                       Buy Now
