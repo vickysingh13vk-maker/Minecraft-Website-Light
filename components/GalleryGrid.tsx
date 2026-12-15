@@ -8,7 +8,7 @@ import { ShopLink } from "@/components/ShopUI";
 
 const filters = [
   { id: "all", label: "All photos" },
-  { id: "blue", label: "Blue can" },
+  { id: "blue", label: "Golden Apple" },
   { id: "tropical", label: "Tropical" },
 ] as const;
 type Filter = typeof filters[number]["id"];

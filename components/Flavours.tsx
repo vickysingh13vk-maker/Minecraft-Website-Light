@@ -11,7 +11,7 @@ export default function Flavours({ full = false }) {
       {full && (
         <ShopIntro
           title="Pick your flavour"
-          description="Apple, grape and watermelon in the blue can. A bright tropical taste in the yellow. Explore each drink to see its taste and nutrition details."
+          description="Apple, grape and watermelon in Golden Apple. A bright tropical taste in Tropical. Explore each drink to see its taste and nutrition details."
         />
       )}
       <section id="flavours" className="shop-section" aria-label="Minecraft Drinks flavours">

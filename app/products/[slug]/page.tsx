@@ -115,7 +115,7 @@ export default function Page(props: Props) {
       {photos.length > 0 && (
         <GalleryGrid
           productPhotos={photos}
-          title={product.tag === "Blue can" ? "The blue can in the wild" : "Tropical in the wild"}
+          title={`${product.tag} in the wild`}
         />
       )}
 
@@ -123,7 +123,7 @@ export default function Page(props: Props) {
         <div className="shop-store-cta">
           <div className="shop-wrap shop-cta-inner">
             <div>
-              <h2 className="shop-title">Try the {other.tag.toLowerCase()}</h2>
+              <h2 className="shop-title">Try {other.tag}</h2>
               <p>{other.name}</p>
             </div>
             <Link className="btn secondary" href={`/products/${other.slug}`}>Explore the flavour</Link>

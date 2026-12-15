@@ -34,13 +34,13 @@ export const gallery: GalleryImage[] = [
   ),
   g(
     "tropical-summer",
-    "Yellow Tropical can with mango and orange at a sunny picnic",
+    "Tropical can with mango and orange at a sunny picnic",
     1672,
     945,
   ),
   g(
     "tropical-gaming",
-    "Yellow Tropical can with fruit on a Minecraft-themed gaming desk",
+    "Tropical can with fruit on a Minecraft-themed gaming desk",
     1672,
     945,
   ),

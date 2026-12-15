@@ -6,8 +6,8 @@ export const faqs = [
     link: { href: minecraftShopUrl, label: "Buy Now" },
   },
   {
-    q: "Which can is which?",
-    a: "Blue is Chorus Fruit Golden Apple Melon. Yellow is Tropical. Both come in 330 ml cans.",
+    q: "What are the two flavours?",
+    a: "Chorus Fruit Golden Apple Melon (Golden Apple) and Tropical. Look for the flavour name on the front of the can. Both come in 330 ml cans.",
     link: { href: "/products", label: "Compare the flavours" },
   },
   {
