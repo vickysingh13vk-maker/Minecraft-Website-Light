@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
+import { siteUrl } from "@/lib/site";
 
-const base = "https://urbanpouch.co.uk";
+const base = siteUrl;
+const lastModified = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [
@@ -25,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return pages.map(([path, changeFrequency, priority]) => ({
     url: `${base}${path}`,
+    lastModified,
     changeFrequency,
     priority,
   }));

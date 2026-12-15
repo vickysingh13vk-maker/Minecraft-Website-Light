@@ -3,6 +3,14 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ShopIntro } from "@/components/ShopUI";
 import { minecraftShopUrl } from "@/lib/shop";
+import { stores } from "@/lib/stores";
+
+const byTown = Object.entries(
+  stores.reduce<Record<string, typeof stores>>((acc, s) => {
+    (acc[s.city] ||= []).push(s);
+    return acc;
+  }, {}),
+).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 
 const StoreLocator = dynamic(() => import("@/components/StoreLocator"), {
   ssr: false,
@@ -10,9 +18,9 @@ const StoreLocator = dynamic(() => import("@/components/StoreLocator"), {
 });
 
 export const metadata: Metadata = {
-  title: "Find a store",
+  title: "Where to Buy Minecraft Drinks",
   description:
-    "Find a shop near you. Search by postcode or town to see where to buy Minecraft Drinks across the UK.",
+    `Find a UK shop selling Minecraft Drinks. Search ${stores.length} stockists by town or postcode, including Swansea, Llanelli, Neath and London, and get directions.`,
   alternates: { canonical: "/stores" },
   openGraph: { url: "/stores" },
 };
@@ -25,6 +33,23 @@ export default function StoresPage() {
         <div className="shop-wrap">
           <StoreLocator />
           <p className="shop-map-note">Map pins show the approximate postcode location. Directions open in Google Maps.</p>
+        </div>
+      </section>
+      <section className="shop-section" aria-labelledby="stores-directory-title">
+        <div className="shop-wrap">
+          <h2 id="stores-directory-title" className="shop-title shop-section-title">Minecraft Drinks stockists by town</h2>
+          <div className="shop-directory">
+            {byTown.map(([town, list]) => (
+              <div key={town}>
+                <h3>{town}</h3>
+                <ul>
+                  {list.map((s) => (
+                    <li key={s.id}>{s.name} <span>{s.postcode}</span></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
       <section className="shop-section shop-ways" aria-labelledby="stores-help-title">

@@ -7,6 +7,8 @@ import { products, packDetails } from "@/lib/products";
 import { gallery } from "@/lib/gallery";
 import GalleryGrid from "@/components/GalleryGrid";
 import { ShopLink } from "@/components/ShopUI";
+import JsonLd from "@/components/JsonLd";
+import { siteUrl } from "@/lib/site";
 
 type Props = { params: { slug: string } };
 
@@ -18,10 +20,12 @@ function getProduct({ params }: Props) {
 
 export function generateMetadata(props: Props) {
   const product = getProduct(props);
+  const description = `${product.name} Minecraft fruit juice drink, 330 ml can. ${product.body} See nutrition, product details and where to buy in the UK.`;
   return {
-    title: product.name,
-    description: product.body,
+    title: `Minecraft ${product.name} Drink`,
+    description,
     alternates: { canonical: `/products/${product.slug}` },
+    openGraph: { url: `/products/${product.slug}`, title: `Minecraft ${product.name} Drink`, description, images: [product.src] },
   };
 }
 
@@ -37,8 +41,31 @@ export default function Page(props: Props) {
     productPhotos[product.slug]?.some((file) => src.endsWith(`/${file}.webp`))
   );
 
+  const productJsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: `Radlberger Minecraft ${product.name} fruit juice drink 330ml`,
+      description: product.long,
+      image: `${siteUrl}${product.src}`,
+      brand: { "@type": "Brand", name: "Radlberger" },
+      category: "Soft drinks",
+      url: `${siteUrl}/products/${product.slug}`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "Flavours", item: `${siteUrl}/products` },
+        { "@type": "ListItem", position: 3, name: product.name, item: `${siteUrl}/products/${product.slug}` },
+      ],
+    },
+  ];
+
   return (
     <>
+      <JsonLd data={productJsonLd} />
       <div className="shop-product-hero" style={{ backgroundImage: product.bg }}>
         <div className="shop-wrap">
           <Link href="/products" className="shop-link">

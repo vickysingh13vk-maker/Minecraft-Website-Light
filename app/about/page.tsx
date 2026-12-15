@@ -7,7 +7,7 @@ import { gallery } from "@/lib/gallery";
 import styles from "./about.module.css";
 
 export const metadata = {
-  title: "About Minecraft Drinks",
+  title: "About Minecraft Drinks and Urban Pouch",
   description:
     "Meet the two Minecraft Drinks flavours and learn how Urban Pouch, the retail division of Urban Shelf, brings them to shops in the UK.",
   alternates: { canonical: "/about" },

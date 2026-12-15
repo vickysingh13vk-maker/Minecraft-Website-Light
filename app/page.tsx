@@ -6,7 +6,8 @@ import Questions from "@/components/Questions";
 import { StoreCTA, WaysToBuy } from "@/components/ShopUI";
 
 export const metadata = {
-  description: "Discover both flavours and shop Minecraft Drinks on Urban Shelf.",
+  description:
+    "Official Minecraft fruit juice drinks in the UK: Chorus Fruit Golden Apple Melon and Tropical, 330 ml cans with no added sugar. See nutrition, find a shop or buy online.",
   alternates: { canonical: "/" },
 };
 

@@ -781,3 +781,11 @@ a.shop-link {
 .shop-spec dd { margin: 4px 0 0; font-weight: 700; font-size: 17px; line-height: 1.35; }
 @media (max-width: 900px) { .shop-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .shop-spec { grid-template-columns: minmax(0, 1fr); } }
+
+/* Crawlable stockist directory */
+.shop-directory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.shop-directory h3 { margin: 0 0 8px; font: 26px/1 Pixel, sans-serif; }
+.shop-directory ul { margin: 0; padding: 0; list-style: none; color: var(--shop-muted); line-height: 1.7; }
+.shop-directory li span { color: var(--shop-muted); font-size: 13px; }
+@media (max-width: 900px) { .shop-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .shop-directory { grid-template-columns: minmax(0, 1fr); } }
